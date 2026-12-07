@@ -1,0 +1,13 @@
+{
+  "itemGroup.wahacraft": "Example Mod Tab",
+  "block.wahacraft.example_block": "Example Block",
+  "item.wahacraft.example_item": "Example Item",
+
+  "wahacraft.configuration.title": "Wahacraft Configs",
+  "wahacraft.configuration.section.wahacraft.common.toml": "Wahacraft Configs",
+  "wahacraft.configuration.section.wahacraft.common.toml.title": "Wahacraft Configs",
+  "wahacraft.configuration.items": "Item List",
+  "wahacraft.configuration.logDirtBlock": "Log Dirt Block",
+  "wahacraft.configuration.magicNumberIntroduction": "Magic Number Text",
+  "wahacraft.configuration.magicNumber": "Magic Number"
+}
