@@ -1,16 +1,15 @@
 {
-  "itemGroup.wahacraft": "Example Mod Tab",
-  "block.wahacraft.example_block": "Example Block",
-  "item.wahacraft.example_item": "Example Item",
+    "itemGroup.wahacraft.mars_geology": "Wahacraft - Mars Geology",
 
-  "wahacraft.configuration.title": "Wahacraft Configs",
-  "wahacraft.configuration.section.wahacraft.common.toml": "Wahacraft Configs",
-  "wahacraft.configuration.section.wahacraft.common.toml.title": "Wahacraft Configs",
-  "wahacraft.configuration.items": "Item List",
-  "wahacraft.configuration.logDirtBlock": "Log Dirt Block",
-  "wahacraft.configuration.magicNumberIntroduction": "Magic Number Text",
-  "wahacraft.configuration.magicNumber": "Magic Number",
+    "biome.wahacraft.mars_plains": "Martian Plains",
+    "dimension.wahacraft.mars": "Mars",
 
-  "biome.wahacraft.mars_plains": "Martian Plains",
-  "dimension.wahacraft.mars": "Mars"
+    "block.wahacraft.martian_regolith": "Martian Regolith",
+    "block.wahacraft.martian_dust": "Martian Dust",
+    "block.wahacraft.martian_stone": "Martian Stone",
+    "block.wahacraft.martian_deepstone": "Martian Deepstone",
+    "block.wahacraft.martian_basalt": "Martian Basalt",
+    "block.wahacraft.oxidized_ironstone": "Oxidized Ironstone",
+    "block.wahacraft.martian_sand": "Martian Sand",
+    "block.wahacraft.solidified_lava": "Solidified Lava"
 }

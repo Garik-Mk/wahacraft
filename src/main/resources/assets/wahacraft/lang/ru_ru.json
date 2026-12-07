@@ -1,0 +1,15 @@
+{
+    "itemGroup.wahacraft.mars_geology": "Wahacraft - Геология Марса",
+
+    "biome.wahacraft.mars_plains": "Марсианские равнины",
+    "dimension.wahacraft.mars": "Марс",
+
+    "block.wahacraft.martian_regolith": "Марсианский реголит",
+    "block.wahacraft.martian_dust": "Марсианская пыль",
+    "block.wahacraft.martian_stone": "Марсианский камень",
+    "block.wahacraft.martian_deepstone": "Марсианский глубинный камень",
+    "block.wahacraft.martian_basalt": "Марсианский базальт",
+    "block.wahacraft.oxidized_ironstone": "Окисленная железная порода",
+    "block.wahacraft.martian_sand": "Марсианский песок",
+    "block.wahacraft.solidified_lava": "Застывшая лава"
+}

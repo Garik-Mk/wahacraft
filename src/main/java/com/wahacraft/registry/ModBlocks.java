@@ -1,0 +1,101 @@
+package com.wahacraft.registry;
+
+import com.wahacraft.Wahacraft;
+
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModBlocks {
+
+    public static final DeferredRegister.Blocks BLOCKS =
+            DeferredRegister.createBlocks(Wahacraft.MODID);
+
+    public static final DeferredBlock<Block> MARTIAN_REGOLITH =
+            BLOCKS.registerSimpleBlock(
+                    "martian_regolith",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.TERRACOTTA_RED)
+                            .strength(0.6f)
+                            .sound(SoundType.GRAVEL)
+            );
+
+    public static final DeferredBlock<Block> MARTIAN_DUST =
+            BLOCKS.registerSimpleBlock(
+                    "martian_dust",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_ORANGE)
+                            .strength(0.3f)
+                            .sound(SoundType.SAND)
+            );
+
+    public static final DeferredBlock<Block> MARTIAN_STONE =
+            BLOCKS.registerSimpleBlock(
+                    "martian_stone",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.TERRACOTTA_RED)
+                            .strength(1.8f, 6.0f)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops()
+            );
+
+    public static final DeferredBlock<Block> MARTIAN_DEEPSTONE =
+            BLOCKS.registerSimpleBlock(
+                    "martian_deepstone",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.TERRACOTTA_BROWN)
+                            .strength(3.5f, 8.0f)
+                            .sound(SoundType.DEEPSLATE)
+                            .requiresCorrectToolForDrops()
+            );
+
+    public static final DeferredBlock<Block> MARTIAN_BASALT =
+            BLOCKS.registerSimpleBlock(
+                    "martian_basalt",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_GRAY)
+                            .strength(2.5f, 7.0f)
+                            .sound(SoundType.BASALT)
+                            .requiresCorrectToolForDrops()
+            );
+
+    public static final DeferredBlock<Block> OXIDIZED_IRONSTONE =
+            BLOCKS.registerSimpleBlock(
+                    "oxidized_ironstone",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.TERRACOTTA_ORANGE)
+                            .strength(3.0f, 7.0f)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops()
+            );
+
+    public static final DeferredBlock<Block> MARTIAN_SAND =
+            BLOCKS.registerSimpleBlock(
+                    "martian_sand",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_ORANGE)
+                            .strength(0.5f)
+                            .sound(SoundType.SAND)
+            );
+
+    public static final DeferredBlock<Block> SOLIDIFIED_LAVA =
+            BLOCKS.registerSimpleBlock(
+                    "solidified_lava",
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_BLACK)
+                            .strength(4.0f, 12.0f)
+                            .sound(SoundType.STONE)
+                            .requiresCorrectToolForDrops()
+            );
+
+    public static void register(IEventBus eventBus) {
+        BLOCKS.register(eventBus);
+    }
+
+    private ModBlocks() {}
+}
