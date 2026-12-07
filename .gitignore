@@ -41,3 +41,8 @@ repo/
 
 # Data generation cache
 /src/generated/resources/.cache/
+
+/tools/Include/
+tools/Lib/
+tools/Scripts
+pyvenv.cfg
