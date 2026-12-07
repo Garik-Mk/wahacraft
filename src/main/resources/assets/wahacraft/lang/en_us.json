@@ -9,5 +9,8 @@
   "wahacraft.configuration.items": "Item List",
   "wahacraft.configuration.logDirtBlock": "Log Dirt Block",
   "wahacraft.configuration.magicNumberIntroduction": "Magic Number Text",
-  "wahacraft.configuration.magicNumber": "Magic Number"
+  "wahacraft.configuration.magicNumber": "Magic Number",
+
+  "biome.wahacraft.mars_plains": "Martian Plains",
+  "dimension.wahacraft.mars": "Mars"
 }
