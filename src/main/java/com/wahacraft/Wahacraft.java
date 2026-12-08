@@ -10,6 +10,8 @@ import com.wahacraft.registry.ModCreativeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
+import com.wahacraft.astartes.AstartesRegistry;
+
 @Mod(Wahacraft.MODID)
 public class Wahacraft {
 
@@ -21,6 +23,7 @@ public class Wahacraft {
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
+        AstartesRegistry.register(modEventBus);
 
         LOGGER.info("Wahacraft initialized");
     }

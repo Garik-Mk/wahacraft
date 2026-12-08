@@ -31,7 +31,7 @@ import java.util.concurrent.CompletableFuture;
 public final class PlanetPregenerator {
 
     private static final int MAX_IN_FLIGHT = 32;
-    private static final int REQUESTS_PER_TICK = 8;
+    private static final int REQUESTS_PER_TICK = 16;
 
     private static final TicketType<ChunkPos> PREGEN_TICKET =
             TicketType.create(
