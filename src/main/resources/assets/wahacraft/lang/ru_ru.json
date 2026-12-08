@@ -1,15 +1,18 @@
 {
-    "itemGroup.wahacraft.mars_geology": "Wahacraft - Геология Марса",
-
-    "biome.wahacraft.mars_plains": "Марсианские равнины",
-    "dimension.wahacraft.mars": "Марс",
-
-    "block.wahacraft.martian_regolith": "Марсианский реголит",
-    "block.wahacraft.martian_dust": "Марсианская пыль",
-    "block.wahacraft.martian_stone": "Марсианский камень",
-    "block.wahacraft.martian_deepstone": "Марсианский глубинный камень",
-    "block.wahacraft.martian_basalt": "Марсианский базальт",
-    "block.wahacraft.oxidized_ironstone": "Окисленная железная порода",
-    "block.wahacraft.martian_sand": "Марсианский песок",
-    "block.wahacraft.solidified_lava": "Застывшая лава"
+  "itemGroup.wahacraft.mars_geology": "Wahacraft - Геология Марса",
+  "biome.wahacraft.mars_plains": "Марсианские равнины",
+  "dimension.wahacraft.mars": "Марс",
+  "block.wahacraft.martian_regolith": "Марсианский реголит",
+  "block.wahacraft.martian_dust": "Марсианская пыль",
+  "block.wahacraft.martian_stone": "Марсианский камень",
+  "block.wahacraft.martian_deepstone": "Марсианский глубинный камень",
+  "block.wahacraft.martian_basalt": "Марсианский базальт",
+  "block.wahacraft.oxidized_ironstone": "Окисленная железная порода",
+  "block.wahacraft.martian_sand": "Марсианский песок",
+  "block.wahacraft.solidified_lava": "Застывшая лава",
+  "biome.wahacraft.mars_crater_fields": "Ударные пустоши",
+  "biome.wahacraft.mars_canyons": "Марсианские разломы",
+  "biome.wahacraft.mars_dunes": "Багровые дюны",
+  "biome.wahacraft.mars_iron_badlands": "Железные пустоши",
+  "biome.wahacraft.mars_volcanic_highlands": "Вулканические нагорья"
 }

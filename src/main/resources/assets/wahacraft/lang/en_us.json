@@ -1,15 +1,18 @@
 {
-    "itemGroup.wahacraft.mars_geology": "Wahacraft - Mars Geology",
-
-    "biome.wahacraft.mars_plains": "Martian Plains",
-    "dimension.wahacraft.mars": "Mars",
-
-    "block.wahacraft.martian_regolith": "Martian Regolith",
-    "block.wahacraft.martian_dust": "Martian Dust",
-    "block.wahacraft.martian_stone": "Martian Stone",
-    "block.wahacraft.martian_deepstone": "Martian Deepstone",
-    "block.wahacraft.martian_basalt": "Martian Basalt",
-    "block.wahacraft.oxidized_ironstone": "Oxidized Ironstone",
-    "block.wahacraft.martian_sand": "Martian Sand",
-    "block.wahacraft.solidified_lava": "Solidified Lava"
+  "itemGroup.wahacraft.mars_geology": "Wahacraft - Mars Geology",
+  "biome.wahacraft.mars_plains": "Martian Plains",
+  "dimension.wahacraft.mars": "Mars",
+  "block.wahacraft.martian_regolith": "Martian Regolith",
+  "block.wahacraft.martian_dust": "Martian Dust",
+  "block.wahacraft.martian_stone": "Martian Stone",
+  "block.wahacraft.martian_deepstone": "Martian Deepstone",
+  "block.wahacraft.martian_basalt": "Martian Basalt",
+  "block.wahacraft.oxidized_ironstone": "Oxidized Ironstone",
+  "block.wahacraft.martian_sand": "Martian Sand",
+  "block.wahacraft.solidified_lava": "Solidified Lava",
+  "biome.wahacraft.mars_crater_fields": "Impact Wastelands",
+  "biome.wahacraft.mars_canyons": "Martian Riftlands",
+  "biome.wahacraft.mars_dunes": "Crimson Dunes",
+  "biome.wahacraft.mars_iron_badlands": "Ferric Badlands",
+  "biome.wahacraft.mars_volcanic_highlands": "Volcanic Highlands"
 }

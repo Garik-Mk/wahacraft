@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": "wahacraft:region_right",
+    "argument2": "wahacraft:region_lower"
+  }
+}

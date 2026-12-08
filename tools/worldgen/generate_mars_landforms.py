@@ -11,18 +11,21 @@ DATA = ROOT / 'src/main/resources/data/wahacraft'
 WG = DATA / 'worldgen'
 NS = 'wahacraft:'
 
-# Climate axis centres, in ascending order. The very same axis drives terrain.
+# Two independent climate axes: (temperature, humidity).
+# Grid centres are shared by biome selection and relief blending.
 REGIONS = [
-    ('mars_crater_fields', -0.90, 'Impact Wastelands', 'Ударные пустоши'),
-    ('mars_canyons', -0.54, 'Martian Riftlands', 'Марсианские разломы'),
-    ('mars_plains', -0.18, 'Martian Plains', 'Марсианские равнины'),
-    ('mars_dunes', 0.18, 'Crimson Dunes', 'Багровые дюны'),
-    ('mars_iron_badlands', 0.54, 'Ferric Badlands', 'Железные пустоши'),
-    ('mars_volcanic_highlands', 0.90, 'Volcanic Highlands', 'Вулканические нагорья'),
+    ('mars_crater_fields', (-0.65, -0.50), 'Impact Wastelands', 'Ударные пустоши'),
+    ('mars_canyons', (0.0, -0.50), 'Martian Riftlands', 'Марсианские разломы'),
+    ('mars_plains', (0.65, -0.50), 'Martian Plains', 'Марсианские равнины'),
+    ('mars_dunes', (-0.65, 0.50), 'Crimson Dunes', 'Багровые дюны'),
+    ('mars_iron_badlands', (0.0, 0.50), 'Ferric Badlands', 'Железные пустоши'),
+    ('mars_volcanic_highlands', (0.65, 0.50), 'Volcanic Highlands', 'Вулканические нагорья'),
 ]
 BASE_HEIGHT = 80.0
-BLEND_WIDTH = 0.36
-CAVE_THRESHOLD = 0.57
+DUNE_HEIGHT = 15.0
+CAVE_THRESHOLD = 0.27
+TUNNEL_WIDTH = 0.19
+CAVE_ROOF = 18.0
 
 
 def read(path):
@@ -62,7 +65,10 @@ def absolute(a):
 
 
 def clamp(a, lo=0.0, hi=1.0):
-    return binary('min', hi, binary('max', lo, a))
+    # Clamp's inline codec needs an object rather than a bare registry ID.
+    if isinstance(a, str):
+        a = add(0.0, a)
+    return {'type': 'minecraft:clamp', 'input': a, 'min': lo, 'max': hi}
 
 
 def square(a):
@@ -99,22 +105,29 @@ def density(name, value, cache=False):
 
 def create_noises():
     definitions = {
-        'region_selector': (-11, [1.0, 0.5]),
+        'region_selector': (-10, [1.0, 0.35]),
+        'region_humidity': (-10, [1.0, 0.35]),
+        'region_edge_x': (-7, [1.0, 0.3]),
+        'region_edge_z': (-7, [1.0, 0.3]),
+        'surface_transition': (-5, [1.0, 0.25]),
         'terrain_broad': (-8, [1.0, 0.5, 0.25]),
         'terrain_detail': (-4, [1.0, 0.5]),
         'crater_shape': (-7, [1.0, 0.30]),
         'canyon_shape': (-9, [1.0, 0.5, 0.25]),
         'volcano_shape': (-9, [1.0, 0.25]),
-        'dune_shape': (-5, [1.0, 0.25]),
+        'dune_shape': (-6, [1.0]),
         'badlands_shape': (-6, [1.0, 0.5]),
-        'cave_shape': (-5, [1.0, 0.5, 0.25]),
+        'cave_shape': (-7, [1.0, 0.20]),
+        'cave_tunnel_a': (-6, [1.0, 0.25]),
+        'cave_tunnel_b': (-6, [1.0, 0.25]),
     }
     for name, (octave, amplitudes) in definitions.items():
         geo.generate_noise(name, octave, amplitudes)
 
 
 def terrain():
-    region = density('region', clamp(mul(2.5, noise('region_selector')), -0.9, 0.9), True)
+    region = density('region', clamp(add(mul(1.65, noise('region_selector')), mul(0.19, noise('region_edge_x'))), -0.65, 0.65), True)
+    humidity = density('region_humidity_axis', clamp(add(mul(1.55, noise('region_humidity')), mul(0.19, noise('region_edge_z'))), -0.50, 0.50), True)
     broad = density('broad', noise('terrain_broad'), True)
     detail = density('detail', noise('terrain_detail'), True)
     # Positive noise peaks: depress centre and raise the contour around it.
@@ -129,29 +142,49 @@ def terrain():
     cone = square(clamp(mul(1.7, add(v, 0.18))))
     caldera = smooth(mul(5.0, add(v, -0.55)))
     volcano = add(18.0, mul(148.0, cone), mul(-28.0, caldera), mul(9.0, detail))
-    dune = add(mul(19.0, square(clamp(add(1.0, mul(-2.0, absolute(noise('dune_shape'))))))), -6.0)
+    # A smooth trough-to-crest profile, with no absolute-value cusp at the crest.
+    dune_phase = density('dune_phase', clamp(add(0.5, mul(0.75, noise('dune_shape')))), True)
+    dune = add(mul(DUNE_HEIGHT, smooth(dune_phase)), -5.0, mul(3.0, broad))
     badlands = add(mul(34.0, absolute(noise('badlands_shape'))), mul(10.0, detail))
     plains = add(mul(8.0, broad), mul(3.0, detail))
     profiles = [crater, canyon, plains, dune, badlands, volcano]
+    # Smooth partition of unity over the 3 x 2 climate grid.
+    # At a grid boundary the two adjacent profiles have equal weights.
+    left = density('region_left', add(1.0, neg(smooth(mul(1.0 / 0.65, add(region, 0.65))))), True)
+    right = density('region_right', smooth(mul(1.0 / 0.65, region)), True)
+    middle = density('region_middle', add(1.0, neg(left), neg(right)), True)
+    upper = density('region_upper', smooth(add(humidity, 0.50)), True)
+    lower = density('region_lower', add(1.0, neg(upper)), True)
+    weights_x = [left, middle, right]
+    weights_z = [lower, upper]
     terms = []
-    for (name, centre, _, _), profile in zip(REGIONS, profiles):
-        # Linear partition of unity; adjacent weights sum to 1.
-        weight = density(name + '_weight', clamp(add(1.0, mul(-1.0 / BLEND_WIDTH, absolute(add(region, -centre))))), True)
+    for i, ((name, _, _, _), profile) in enumerate(zip(REGIONS, profiles)):
+        weight = density(name + '_weight', mul(weights_x[i % 3], weights_z[i // 3]), True)
         shape = density(name + '_relief', profile, True)
         terms.append(mul(weight, shape))
     h = density('terrain_height', clamp(add(BASE_HEIGHT, mul(10.0, broad), *terms), -45.0, 290.0), True)
     # D = (surface height - Y)/8. Positive density means rock.
     d = density('terrain_density', mul(0.125, add(h, gradient(-64, 320, 64.0, -320.0))))
-    # Carve 3D noise cavities only well beneath the terrain, never at bedrock.
-    cave = mul(4.0, add(CAVE_THRESHOLD, neg(noise('cave_shape', 1.0, 1.0))))
-    carved = choose(d, 1.75, 1000.0, binary('min', d, cave), d)
-    carved = choose(gradient(-64, 320, -64.0, 320.0), -52.0, 320.0, carved, d)
-    final = density('final_terrain', carved)
-    return region, d, final
+    # Broad 3D chambers plus intersecting noise contours for connecting tunnels.
+    chamber = mul(5.0, add(CAVE_THRESHOLD, neg(noise('cave_shape', 1.0, 1.65))))
+    tunnel_a = absolute(noise('cave_tunnel_a', 1.0, 1.1))
+    tunnel_b = absolute(noise('cave_tunnel_b', 1.0, 1.1))
+    tunnels = mul(6.0, add(binary('max', tunnel_a, tunnel_b), -TUNNEL_WIDTH))
+    voids = density('cave_voids', binary('min', chamber, tunnels))
+    # Positive masks prevent carving near the surface and bedrock.
+    roof = mul(3.0, add(CAVE_ROOF / 8.0, neg(d)))
+    floor = gradient(-58, -43, 8.0, -8.0)
+    protected = binary('max', voids, binary('max', roof, floor))
+    # Interpolate the complete density on the native 4 x 8 x 4 grid.
+    final = density('final_terrain', {
+        'type': 'minecraft:interpolated',
+        'argument': binary('min', d, protected)
+    })
+    return region, humidity, d, final
 
 
 def biome_condition(name):
-    return {'type': 'minecraft:biome', 'is_biome': [ref(name)]}
+    return {'type': 'minecraft:biome', 'biome_is': [ref(name)]}
 
 
 def surface_rules():
@@ -162,8 +195,11 @@ def surface_rules():
         return C(SD(0), M(block))
     def upper(block, depth):
         return C(SD(depth), M(block))
+    patch = lambda lo, hi=100.0: geo.noise_threshold('wahacraft:surface_transition', lo, hi)
     rules = S(
-        layer('mars_dunes', [upper('martian_sand', 7)]),
+        # Shared regolith patches soften visual changes in the surface materials.
+        C(patch(0.32), upper('martian_regolith', 2)),
+        layer('mars_dunes', [C(patch(-100.0, -0.38), top('martian_dust')), upper('martian_sand', 7)]),
         layer('mars_volcanic_highlands', [
             C(geo.noise_threshold('wahacraft:mars_volcanic', geo.CONFIG['lava_rock_threshold']), top('solidified_lava')),
             upper('martian_basalt', 20)]),
@@ -183,7 +219,7 @@ def main():
     settings = geo.load_vanilla_settings()
     geo.generate_geological_noises()
     create_noises()
-    region, preliminary, final = terrain()
+    region, humidity, preliminary, final = terrain()
     settings.update(default_block={'Name': ref('martian_stone')},
                     default_fluid={'Name': 'minecraft:air'}, sea_level=-64,
                     aquifers_enabled=False, ore_veins_enabled=False,
@@ -193,16 +229,16 @@ def main():
     router = settings['noise_router']
     for key in router:
         router[key] = 0.0
-    router.update(temperature=region, initial_density_without_jaggedness=preliminary, final_density=final)
-    common = dict(humidity=0.0, continentalness=0.0, erosion=0.0, depth=0.0, weirdness=0.0, offset=0.0)
-    settings['spawn_target'] = [dict(common, temperature=-0.18)]
+    router.update(temperature=region, vegetation=humidity, initial_density_without_jaggedness=preliminary, final_density=final)
+    common = dict(continentalness=0.0, erosion=0.0, depth=0.0, weirdness=0.0, offset=0.0)
+    settings['spawn_target'] = [dict(common, temperature=0.65, humidity=-0.50)]
     write(WG / 'noise_settings/mars.json', settings)
     biomes = []
     for name, centre, en, ru in REGIONS:
         biome = copy.deepcopy(base_biome)
         biome.update(has_precipitation=False, spawners={}, spawn_costs={}, carvers={}, features=[])
         write(WG / 'biome' / (name + '.json'), biome)
-        biomes.append({'biome': ref(name), 'parameters': dict(common, temperature=centre)})
+        biomes.append({'biome': ref(name), 'parameters': dict(common, temperature=centre[0], humidity=centre[1])})
     write(DATA / 'dimension/mars.json', {
         'type': ref('mars'), 'generator': {'type': 'minecraft:noise', 'settings': ref('mars'),
             'biome_source': {'type': 'minecraft:multi_noise', 'biomes': biomes}}})
@@ -212,7 +248,7 @@ def main():
         for row in REGIONS:
             lang['biome.wahacraft.' + row[0]] = row[index]
         write(path, lang)
-    print('Mars landforms and six biomes generated. Create a NEW test world.')
+    print('Mars landforms v3 (interpolated density) and six biomes generated. Create a NEW test world.')
 
 
 if __name__ == '__main__':

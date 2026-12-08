@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:add",
+          "argument1": {
+            "type": "minecraft:add",
+            "argument1": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:add",
+                  "argument1": 80.0,
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": 10.0,
+                    "argument2": "wahacraft:broad"
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": "wahacraft:mars_crater_fields_weight",
+                  "argument2": "wahacraft:mars_crater_fields_relief"
+                }
+              },
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": "wahacraft:mars_canyons_weight",
+                "argument2": "wahacraft:mars_canyons_relief"
+              }
+            },
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": "wahacraft:mars_plains_weight",
+              "argument2": "wahacraft:mars_plains_relief"
+            }
+          },
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": "wahacraft:mars_dunes_weight",
+            "argument2": "wahacraft:mars_dunes_relief"
+          }
+        },
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": "wahacraft:mars_iron_badlands_weight",
+          "argument2": "wahacraft:mars_iron_badlands_relief"
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": "wahacraft:mars_volcanic_highlands_weight",
+        "argument2": "wahacraft:mars_volcanic_highlands_relief"
+      }
+    },
+    "min": -45.0,
+    "max": 290.0
+  }
+}

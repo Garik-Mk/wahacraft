@@ -1,11 +1,84 @@
 {
-    "type": "wahacraft:mars",
-    "generator": {
-        "type": "minecraft:noise",
-        "settings": "wahacraft:mars",
-        "biome_source": {
-            "type": "minecraft:fixed",
-            "biome": "wahacraft:mars_plains"
+  "type": "wahacraft:mars",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "wahacraft:mars",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "wahacraft:mars_crater_fields",
+          "parameters": {
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0,
+            "temperature": -0.65,
+            "humidity": -0.5
+          }
+        },
+        {
+          "biome": "wahacraft:mars_canyons",
+          "parameters": {
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0,
+            "temperature": 0.0,
+            "humidity": -0.5
+          }
+        },
+        {
+          "biome": "wahacraft:mars_plains",
+          "parameters": {
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0,
+            "temperature": 0.65,
+            "humidity": -0.5
+          }
+        },
+        {
+          "biome": "wahacraft:mars_dunes",
+          "parameters": {
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0,
+            "temperature": -0.65,
+            "humidity": 0.5
+          }
+        },
+        {
+          "biome": "wahacraft:mars_iron_badlands",
+          "parameters": {
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0,
+            "temperature": 0.0,
+            "humidity": 0.5
+          }
+        },
+        {
+          "biome": "wahacraft:mars_volcanic_highlands",
+          "parameters": {
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "depth": 0.0,
+            "weirdness": 0.0,
+            "offset": 0.0,
+            "temperature": 0.65,
+            "humidity": 0.5
+          }
         }
+      ]
     }
+  }
 }
