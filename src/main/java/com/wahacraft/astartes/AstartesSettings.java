@@ -1,0 +1,36 @@
+package com.wahacraft.astartes;
+
+public final class AstartesSettings {
+
+    // Physical properties
+    public static final double MASS = 350.0;
+    public static final double HEIGHT = 2.8;
+    public static final double WIDTH = 1.4;
+
+    // Durability
+    public static final double MAX_HEALTH = 100.0;
+    public static final double ARMOR = 20.0;
+    public static final double ARMOR_TOUGHNESS = 8.0;
+
+    // Movement
+    public static final float MOVEMENT_SPEED = 0.23F;
+
+    public static final float ACCELERATION_TICKS = 16.0F;
+    public static final float BRAKING_TICKS = 10.0F;
+
+    public static final float ROTATION_SPEED = 9.0F;
+
+    public static final float BACKWARD_MULTIPLIER = 0.6F;
+    public static final float STRAFE_MULTIPLIER = 0.7F;
+
+    public static final double STEP_HEIGHT = 1.0;
+
+    // Combat
+    public static final float MELEE_DAMAGE = 12.0F;
+    public static final int ATTACK_COOLDOWN = 16;
+
+    // Camera
+    public static final double EYE_HEIGHT = 2.55;
+
+    private AstartesSettings() {}
+}

@@ -69,6 +69,8 @@ public class AstartesArmorPartItem extends Item {
             return InteractionResult.FAIL;
         }
 
+        armor.initializeLegs(context.getItemInHand());
+
         if (!level.addFreshEntity(armor)) {
             return InteractionResult.FAIL;
         }

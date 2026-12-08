@@ -2,8 +2,8 @@
 package com.wahacraft.astartes;
 
 import net.minecraft.nbt.CompoundTag;
-
 import net.minecraft.network.chat.Component;
+
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -33,6 +34,17 @@ public class AstartesArmorEntity extends PathfinderMob {
                     EntityDataSerializers.INT
             );
 
+    private static final EntityDataAccessor<CompoundTag> COMPONENTS =
+            SynchedEntityData.defineId(
+                    AstartesArmorEntity.class,
+                    EntityDataSerializers.COMPOUND_TAG
+            );
+
+    private final AstartesMovement movement =
+            new AstartesMovement();
+
+    private long nextAttackTick = 0;
+
     public AstartesArmorEntity(
             EntityType<? extends PathfinderMob> type,
             Level level
@@ -43,55 +55,125 @@ public class AstartesArmorEntity extends PathfinderMob {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
+
         return Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.23)
-                .add(Attributes.ARMOR, 20.0)
-                .add(Attributes.ARMOR_TOUGHNESS, 8.0)
+
+                .add(
+                        Attributes.MAX_HEALTH,
+                        AstartesSettings.MAX_HEALTH
+                )
+
+                .add(
+                        Attributes.MOVEMENT_SPEED,
+                        AstartesSettings.MOVEMENT_SPEED
+                )
+
+                .add(
+                        Attributes.ARMOR,
+                        AstartesSettings.ARMOR
+                )
+
+                .add(
+                        Attributes.ARMOR_TOUGHNESS,
+                        AstartesSettings.ARMOR_TOUGHNESS
+                )
+
+                .add(
+                        Attributes.ATTACK_DAMAGE,
+                        AstartesSettings.MELEE_DAMAGE
+                )
+
+                .add(
+                        Attributes.STEP_HEIGHT,
+                        AstartesSettings.STEP_HEIGHT
+                )
+
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.STEP_HEIGHT, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 16.0);
     }
 
     @Override
-    protected void registerGoals() {
-        // No autonomous AI.
-    }
+    protected void registerGoals() {}
 
     @Override
     protected void defineSynchedData(
             SynchedEntityData.Builder builder
     ) {
+
         super.defineSynchedData(builder);
 
         builder.define(
                 PARTS,
                 AstartesArmorPart.LEGS.mask()
         );
+
+        builder.define(
+                COMPONENTS,
+                new CompoundTag()
+        );
     }
+
+    // ==========================================
+    // COMPONENT SYSTEM
+    // ==========================================
 
     public int getInstalledPartsMask() {
         return entityData.get(PARTS);
     }
 
+    public AstartesComponents getComponents() {
+
+        AstartesComponents result =
+                new AstartesComponents();
+
+        result.load(entityData.get(COMPONENTS));
+
+        result.migrateLegacy(
+                getInstalledPartsMask()
+        );
+
+        return result;
+    }
+
     public boolean hasPart(AstartesArmorPart part) {
-        return (getInstalledPartsMask() & part.mask()) != 0;
+
+        return (
+                getInstalledPartsMask()
+                & part.mask()
+        ) != 0;
     }
 
     public boolean isComplete() {
+
         return getInstalledPartsMask() ==
                 AstartesArmorPart.COMPLETE_MASK;
     }
 
     public int getInstalledPartCount() {
-        return Integer.bitCount(getInstalledPartsMask());
+
+        return Integer.bitCount(
+                getInstalledPartsMask()
+        );
     }
 
-    public boolean installPart(AstartesArmorPart part) {
+    public boolean installPart(
+            AstartesArmorPart part,
+            ItemStack stack
+    ) {
 
         if (hasPart(part)) {
             return false;
         }
+
+        AstartesComponents components =
+                getComponents();
+
+        components.install(part, stack);
+
+        entityData.set(
+                COMPONENTS,
+                components.save()
+        );
 
         entityData.set(
                 PARTS,
@@ -101,18 +183,40 @@ public class AstartesArmorEntity extends PathfinderMob {
         return true;
     }
 
+    public void initializeLegs(ItemStack stack) {
+
+        AstartesComponents components =
+                getComponents();
+
+        components.install(
+                AstartesArmorPart.LEGS,
+                stack
+        );
+
+        entityData.set(
+                COMPONENTS,
+                components.save()
+        );
+    }
+
     private AstartesArmorPart resolvePart(
             AstartesArmorPart requested
     ) {
 
-        if (requested == AstartesArmorPart.LEFT_PAULDRON
-                && hasPart(AstartesArmorPart.LEFT_PAULDRON)) {
+        if (requested ==
+                AstartesArmorPart.LEFT_PAULDRON
+                && hasPart(
+                        AstartesArmorPart.LEFT_PAULDRON
+                )) {
 
             return AstartesArmorPart.RIGHT_PAULDRON;
         }
 
-        if (requested == AstartesArmorPart.LEFT_GAUNTLET
-                && hasPart(AstartesArmorPart.LEFT_GAUNTLET)) {
+        if (requested ==
+                AstartesArmorPart.LEFT_GAUNTLET
+                && hasPart(
+                        AstartesArmorPart.LEFT_GAUNTLET
+                )) {
 
             return AstartesArmorPart.RIGHT_GAUNTLET;
         }
@@ -120,7 +224,9 @@ public class AstartesArmorEntity extends PathfinderMob {
         return requested;
     }
 
-    private boolean canInstall(AstartesArmorPart part) {
+    private boolean canInstall(
+            AstartesArmorPart part
+    ) {
 
         if (hasPart(part) || isVehicle()) {
             return false;
@@ -133,15 +239,14 @@ public class AstartesArmorEntity extends PathfinderMob {
             case CHESTPLATE ->
                     hasPart(AstartesArmorPart.LEGS);
 
-            case LEFT_PAULDRON,
-                 RIGHT_PAULDRON,
-                 LEFT_GAUNTLET,
-                 RIGHT_GAUNTLET,
-                 HELMET,
-                 POWER_PACK ->
+            default ->
                     hasPart(AstartesArmorPart.CHESTPLATE);
         };
     }
+
+    // ==========================================
+    // INTERACTION
+    // ==========================================
 
     @Override
     protected InteractionResult mobInteract(
@@ -151,7 +256,8 @@ public class AstartesArmorEntity extends PathfinderMob {
 
         ItemStack stack = player.getItemInHand(hand);
 
-        if (stack.getItem() instanceof AstartesArmorPartItem item) {
+        if (stack.getItem()
+                instanceof AstartesArmorPartItem item) {
 
             AstartesArmorPart part =
                     resolvePart(item.getPart());
@@ -159,6 +265,7 @@ public class AstartesArmorEntity extends PathfinderMob {
             if (!canInstall(part)) {
 
                 if (!level().isClientSide) {
+
                     player.displayClientMessage(
                             Component.literal(
                                     "Cannot install this component."
@@ -174,18 +281,20 @@ public class AstartesArmorEntity extends PathfinderMob {
 
             if (!level().isClientSide) {
 
-                installPart(part);
+                installPart(part, stack);
 
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                 }
 
                 player.displayClientMessage(
+
                         Component.literal(
-                                "Astartes Mark VII: "
+                                "Power armour: "
                                 + getInstalledPartCount()
                                 + "/8 components installed."
                         ),
+
                         true
                 );
 
@@ -210,11 +319,10 @@ public class AstartesArmorEntity extends PathfinderMob {
             if (!isComplete()) {
 
                 if (!level().isClientSide) {
+
                     player.displayClientMessage(
                             Component.literal(
-                                    "Incomplete armour: "
-                                    + getInstalledPartCount()
-                                    + "/8"
+                                    "Incomplete armour."
                             ),
                             true
                     );
@@ -230,6 +338,11 @@ public class AstartesArmorEntity extends PathfinderMob {
             }
 
             if (!level().isClientSide) {
+
+                player.stopUsingItem();
+
+                movement.reset();
+
                 player.startRiding(this);
             }
 
@@ -242,7 +355,9 @@ public class AstartesArmorEntity extends PathfinderMob {
     }
 
     @Override
-    protected boolean canAddPassenger(Entity passenger) {
+    protected boolean canAddPassenger(
+            Entity passenger
+    ) {
 
         return isComplete()
                 && passenger instanceof Player
@@ -254,12 +369,37 @@ public class AstartesArmorEntity extends PathfinderMob {
 
         Entity passenger = getFirstPassenger();
 
-        if (isComplete() && passenger instanceof Player player) {
+        if (isComplete()
+                && passenger instanceof Player player) {
+
             return player;
         }
 
         return null;
     }
+
+    // ==========================================
+    // CAMERA AND PILOT POSITION
+    // ==========================================
+
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(
+            Entity passenger,
+            EntityDimensions dimensions,
+            float scale
+    ) {
+
+        return new Vec3(
+                0.0,
+                AstartesSettings.EYE_HEIGHT
+                        - passenger.getEyeHeight(),
+                0.0
+        );
+    }
+
+    // ==========================================
+    // MOVEMENT
+    // ==========================================
 
     @Override
     protected void tickRidden(
@@ -269,12 +409,16 @@ public class AstartesArmorEntity extends PathfinderMob {
 
         super.tickRidden(player, travelVector);
 
-        setYRot(player.getYRot());
+        float rotation = movement.rotate(
+                getYRot(),
+                player.getYRot()
+        );
+
+        setYRot(rotation);
         setXRot(0.0F);
 
-        yRotO = getYRot();
-        yBodyRot = getYRot();
-        yHeadRot = getYRot();
+        yBodyRot = rotation;
+        yHeadRot = player.getYRot();
     }
 
     @Override
@@ -283,17 +427,9 @@ public class AstartesArmorEntity extends PathfinderMob {
             Vec3 travelVector
     ) {
 
-        float strafe = player.xxa;
-        float forward = player.zza;
-
-        if (forward < 0.0F) {
-            forward *= 0.6F;
-        }
-
-        return new Vec3(
-                strafe * 0.7F,
-                0.0,
-                forward
+        return movement.update(
+                player.zza,
+                player.xxa
         );
     }
 
@@ -310,13 +446,17 @@ public class AstartesArmorEntity extends PathfinderMob {
 
         if (!isVehicle() || !isComplete()) {
 
+            movement.reset();
+
             setDeltaMovement(
                     0.0,
                     getDeltaMovement().y,
                     0.0
             );
 
-            super.travel(new Vec3(0, travelVector.y, 0));
+            super.travel(
+                    new Vec3(0.0, travelVector.y, 0.0)
+            );
 
             return;
         }
@@ -324,16 +464,70 @@ public class AstartesArmorEntity extends PathfinderMob {
         super.travel(travelVector);
     }
 
+    // ==========================================
+    // COMBAT
+    // ==========================================
+
+    public boolean powerPunch(
+            Player pilot,
+            Entity target
+    ) {
+
+        if (level().isClientSide) {
+            return false;
+        }
+
+        if (!isComplete()
+                || getControllingPassenger() != pilot
+                || !isAlive()
+                || target == this
+                || target == pilot
+                || !target.isAlive()) {
+
+            return false;
+        }
+
+        long now = level().getGameTime();
+
+        if (now < nextAttackTick) {
+            return false;
+        }
+
+        nextAttackTick = now
+                + AstartesSettings.ATTACK_COOLDOWN;
+
+        return target.hurt(
+                damageSources().mobAttack(this),
+                AstartesSettings.MELEE_DAMAGE
+        );
+    }
+
+    // ==========================================
+    // SAVE DATA
+    // ==========================================
+
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(
+            CompoundTag tag
+    ) {
 
         super.addAdditionalSaveData(tag);
 
-        tag.putInt("AstartesParts", getInstalledPartsMask());
+        tag.putInt(
+                "AstartesParts",
+                getInstalledPartsMask()
+        );
+
+        tag.put(
+                "AstartesComponents",
+                getComponents().save()
+        );
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(
+            CompoundTag tag
+    ) {
 
         super.readAdditionalSaveData(tag);
 
@@ -344,10 +538,33 @@ public class AstartesArmorEntity extends PathfinderMob {
                     tag.getInt("AstartesParts") & 255
             );
         }
+
+        AstartesComponents components =
+                new AstartesComponents();
+
+        if (tag.contains("AstartesComponents")) {
+
+            components.load(
+                    tag.getCompound(
+                            "AstartesComponents"
+                    )
+            );
+        }
+
+        components.migrateLegacy(
+                getInstalledPartsMask()
+        );
+
+        entityData.set(
+                COMPONENTS,
+                components.save()
+        );
     }
 
     @Override
-    public boolean removeWhenFarAway(double distance) {
+    public boolean removeWhenFarAway(
+            double distance
+    ) {
         return false;
     }
 
