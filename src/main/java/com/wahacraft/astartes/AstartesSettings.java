@@ -13,9 +13,9 @@ public final class AstartesSettings {
     public static final double ARMOR_TOUGHNESS = 8.0;
 
     // Movement
-    public static final float MOVEMENT_SPEED = 0.23F;
+    public static final float MOVEMENT_SPEED = 0.14F;
 
-    public static final float ACCELERATION_TICKS = 16.0F;
+    public static final float ACCELERATION_TICKS = 8.0F;
     public static final float BRAKING_TICKS = 10.0F;
 
     public static final float ROTATION_SPEED = 9.0F;
