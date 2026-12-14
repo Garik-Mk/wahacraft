@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "wahacraft:block/martian_regolith"
-    }
+    "": [
+      {
+        "model": "wahacraft:block/martian_regolith"
+      },
+      {
+        "model": "wahacraft:block/martian_regolith",
+        "y": 90
+      },
+      {
+        "model": "wahacraft:block/martian_regolith",
+        "y": 180
+      },
+      {
+        "model": "wahacraft:block/martian_regolith",
+        "y": 270
+      }
+    ]
   }
 }

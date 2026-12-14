@@ -94,3 +94,10 @@ Example mod description.
 
 [[mixins]]
 config = "wahacraft.mixins.json"
+
+[[dependencies.${mod_id}]]
+modId="geckolib"
+type="required"
+versionRange="[4.9.6,5.0)"
+ordering="NONE"
+side="BOTH"

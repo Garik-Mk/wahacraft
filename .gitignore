@@ -38,6 +38,7 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
+/run-data/
 
 # Data generation cache
 /src/generated/resources/.cache/

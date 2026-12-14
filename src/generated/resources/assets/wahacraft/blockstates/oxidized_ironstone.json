@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "wahacraft:block/oxidized_ironstone"
-    }
+    "": [
+      {
+        "model": "wahacraft:block/oxidized_ironstone"
+      },
+      {
+        "model": "wahacraft:block/oxidized_ironstone",
+        "y": 90
+      },
+      {
+        "model": "wahacraft:block/oxidized_ironstone",
+        "y": 180
+      },
+      {
+        "model": "wahacraft:block/oxidized_ironstone",
+        "y": 270
+      }
+    ]
   }
 }

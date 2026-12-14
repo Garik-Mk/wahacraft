@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "wahacraft:block/martian_sand"
-    }
+    "": [
+      {
+        "model": "wahacraft:block/martian_sand"
+      },
+      {
+        "model": "wahacraft:block/martian_sand",
+        "y": 90
+      },
+      {
+        "model": "wahacraft:block/martian_sand",
+        "y": 180
+      },
+      {
+        "model": "wahacraft:block/martian_sand",
+        "y": 270
+      }
+    ]
   }
 }

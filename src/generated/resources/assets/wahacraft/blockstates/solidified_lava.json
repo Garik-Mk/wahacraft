@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "wahacraft:block/solidified_lava"
-    }
+    "": [
+      {
+        "model": "wahacraft:block/solidified_lava"
+      },
+      {
+        "model": "wahacraft:block/solidified_lava",
+        "y": 90
+      },
+      {
+        "model": "wahacraft:block/solidified_lava",
+        "y": 180
+      },
+      {
+        "model": "wahacraft:block/solidified_lava",
+        "y": 270
+      }
+    ]
   }
 }
