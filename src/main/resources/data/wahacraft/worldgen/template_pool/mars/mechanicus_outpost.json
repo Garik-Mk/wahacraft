@@ -6,7 +6,7 @@
             "element": {
                 "element_type": "minecraft:single_pool_element",
                 "location": "wahacraft:mars/mechanicus_outpost",
-                "processors": "minecraft:empty",
+                "processors": "wahacraft:mars/mechanicus_foundation",
                 "projection": "rigid"
             }
         }

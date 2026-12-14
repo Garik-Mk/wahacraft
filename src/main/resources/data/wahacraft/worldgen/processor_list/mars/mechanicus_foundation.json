@@ -1,0 +1,12 @@
+{
+    "processors": [
+        {
+            "processor_type": "wahacraft:foundation",
+            "floor_y": 4,
+            "max_depth": 12,
+            "fill": {
+                "Name": "wahacraft:martian_stone"
+            }
+        }
+    ]
+}
