@@ -2,7 +2,9 @@ package com.wahacraft.registry;
 
 import com.wahacraft.Wahacraft;
 
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -26,12 +28,14 @@ public final class ModBlocks {
             );
 
     public static final DeferredBlock<Block> MARTIAN_DUST =
-            BLOCKS.registerSimpleBlock(
+            BLOCKS.register(
                     "martian_dust",
-                    BlockBehaviour.Properties.of()
+                    () -> new ColoredFallingBlock(
+                            new ColorRGBA(0xB36B45),
+                            BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_ORANGE)
                             .strength(0.3f)
-                            .sound(SoundType.SAND)
+                            .sound(SoundType.SAND))
             );
 
     public static final DeferredBlock<Block> MARTIAN_STONE =
@@ -75,12 +79,14 @@ public final class ModBlocks {
             );
 
     public static final DeferredBlock<Block> MARTIAN_SAND =
-            BLOCKS.registerSimpleBlock(
+            BLOCKS.register(
                     "martian_sand",
-                    BlockBehaviour.Properties.of()
+                    () -> new ColoredFallingBlock(
+                            new ColorRGBA(0xA85B39),
+                            BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_ORANGE)
                             .strength(0.5f)
-                            .sound(SoundType.SAND)
+                            .sound(SoundType.SAND))
             );
 
     public static final DeferredBlock<Block> SOLIDIFIED_LAVA =
