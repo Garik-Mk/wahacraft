@@ -13,7 +13,6 @@ import net.neoforged.fml.common.Mod;
 import com.wahacraft.astartes.AstartesRegistry;
 
 import com.wahacraft.npc.NpcRegistry;
-import com.wahacraft.worldgen.WorldgenProcessors;
 
 @Mod(Wahacraft.MODID)
 public class Wahacraft {
@@ -28,7 +27,6 @@ public class Wahacraft {
         ModCreativeTabs.register(modEventBus);
         AstartesRegistry.register(modEventBus);
         NpcRegistry.register(modEventBus);
-        WorldgenProcessors.register(modEventBus);
 
         LOGGER.info("Wahacraft initialized");
     }
