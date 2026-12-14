@@ -1,0 +1,13 @@
+{
+    "replace": false,
+    "values": [
+        "wahacraft:martian_regolith",
+        "wahacraft:martian_dust",
+        "wahacraft:martian_stone",
+        "wahacraft:martian_deepstone",
+        "wahacraft:martian_basalt",
+        "wahacraft:oxidized_ironstone",
+        "wahacraft:martian_sand",
+        "wahacraft:solidified_lava"
+    ]
+}
