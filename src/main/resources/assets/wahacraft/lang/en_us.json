@@ -22,5 +22,8 @@
     "item.wahacraft.astartes_pauldron": "Mark VII Pauldron",
     "item.wahacraft.astartes_gauntlet": "Mark VII Gauntlet",
     "item.wahacraft.astartes_helmet": "Mark VII Helmet",
-    "item.wahacraft.astartes_power_pack": "Mark VII Power Pack"
+    "item.wahacraft.astartes_power_pack": "Mark VII Power Pack",
+    "entity.wahacraft.tech_priest": "Tech-Priest",
+    "item.wahacraft.tech_priest_spawn_egg": "Tech-Priest Spawn Egg",
+    "itemGroup.wahacraft.npc": "Wahacraft NPCs"
 }

@@ -12,6 +12,8 @@ import net.neoforged.fml.common.Mod;
 
 import com.wahacraft.astartes.AstartesRegistry;
 
+import com.wahacraft.npc.NpcRegistry;
+
 @Mod(Wahacraft.MODID)
 public class Wahacraft {
 
@@ -24,6 +26,7 @@ public class Wahacraft {
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
         AstartesRegistry.register(modEventBus);
+        NpcRegistry.register(modEventBus);
 
         LOGGER.info("Wahacraft initialized");
     }
