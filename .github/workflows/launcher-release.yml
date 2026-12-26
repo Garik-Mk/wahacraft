@@ -1,0 +1,69 @@
+name: Publish Windows installer preview
+
+on:
+  push:
+    branches:
+      - tools/windows-launcher
+    paths:
+      - '.github/workflows/launcher-release.yml'
+      - 'tools/windows/package_installer.py'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Unique launcher release tag, e.g. launcher-v0.1.0-preview.2'
+        required: true
+        type: string
+        default: launcher-v0.1.0-preview.1
+
+permissions:
+  contents: write
+
+concurrency:
+  group: launcher-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TAG: ${{ inputs.tag || 'launcher-v0.1.0-preview.1' }}
+      TARGET_BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify installer bundle
+        run: |
+          python3 tools/windows/package_installer.py --branch "$TARGET_BRANCH" --output dist
+          (cd dist && sha256sum --check Wahacraft-Installer-Windows.zip.sha256)
+      - name: Publish preview on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; existing release assets will not be overwritten."
+            exit 0
+          fi
+          cat > release-notes.md <<'NOTES'
+          ## Wahacraft Installer & Launcher — тестовый выпуск
+
+          Установочный ZIP для Windows 10/11. Не содержит Minecraft, JAR модов или чужих учётных данных; всё необходимое скачивает установщик.
+
+          1. Скачайте **Wahacraft-Installer-Windows.zip** из Assets и распакуйте.
+          2. Запустите **Install-Wahacraft.cmd**. Ветка тестового лаунчера уже выбрана.
+          3. Укажите отдельную папку установки, войдите в GitHub через браузер (при необходимости).
+          4. Запускайте игру через ярлык Wahacraft; он проверит обновления и зависимости.
+
+          Предпросмотр: проверены сборка, Windows smoke tests, скачивание и SHA-512 проверка Create/Copycats+. Полное интерактивное тестирование установки и первого запуска игры на обычном ПК ещё требуется. Не используйте важные миры без резервной копии.
+
+          SHA-256 ZIP доступна вторым файлом в Assets.
+          NOTES
+          gh release create "$TAG" \
+            dist/Wahacraft-Installer-Windows.zip \
+            dist/Wahacraft-Installer-Windows.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Wahacraft Installer & Launcher — $TAG" \
+            --notes-file release-notes.md \
+            --prerelease
