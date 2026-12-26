@@ -1,0 +1,28 @@
+name: Windows launcher smoke test
+
+on:
+  push:
+    paths:
+      - 'tools/windows/**'
+      - 'Install-Wahacraft.cmd'
+      - 'Launch-Wahacraft.cmd'
+      - '.github/workflows/windows-launcher.yml'
+  pull_request:
+    paths:
+      - 'tools/windows/**'
+      - 'Install-Wahacraft.cmd'
+      - 'Launch-Wahacraft.cmd'
+      - '.github/workflows/windows-launcher.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell and test safe update and dependency cache logic
+        shell: powershell
+        run: '& .\tools\windows\Test.ps1'
