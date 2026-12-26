@@ -1,4 +1,5 @@
-# Lightweight smoke tests with a temporary Git repo. No network, credentials or Minecraft.
+# Lightweight tests using a temporary Git repo; optional real downloads.
+param([switch]$Online)
 . (Join-Path $PSScriptRoot 'Common.ps1')
 
 function Assert-Equal {
@@ -55,6 +56,17 @@ try {
     'corrupted' | Set-Content -LiteralPath $jar
     Assert-Equal (Test-InstalledMods $state 'test' $modDir) $false 'Changed JAR invalidates cache'
     Assert-Equal (Test-SafeJarName '..\escape.jar') $false 'Unsafe JAR filename rejected'
+    if ($Online) {
+        $downloadProject = Join-Path $root 'download-test'
+        $manifestDir = Join-Path $downloadProject 'tools\windows'
+        [void](New-Item -ItemType Directory -Path $manifestDir -Force)
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'mods.lock.json') -Destination $manifestDir
+        Sync-RuntimeMods $downloadProject
+        $downloadState = Get-JsonFile (Join-Path $downloadProject 'run\.wahacraft-mods.json')
+        Assert-Equal @($downloadState.files).Count 2 'Both Modrinth runtime mods installed'
+        Sync-RuntimeMods $downloadProject
+        Write-Host 'PASS: Real Modrinth downloads and cache reuse' -ForegroundColor Green
+    }
     Write-Host 'All tests passed.' -ForegroundColor Green
 } finally {
     Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue
