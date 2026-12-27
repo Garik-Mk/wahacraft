@@ -86,7 +86,7 @@ public final class AstartesControlEvents {
             var handRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
             ((ItemInHandRendererInvoker) handRenderer).wahacraft$renderPlayerArm(
                     poseStack, event.getMultiBufferSource(), event.getPackedLight(),
-                    0.0F, event.getSwingProgress(), mc.player.getMainArm());
+                    0.0F, mc.player.getAttackAnim(event.getPartialTick()), mc.player.getMainArm());
         } finally {
             poseStack.popPose();
         }
@@ -138,7 +138,9 @@ public final class AstartesControlEvents {
                 event.setCanceled(true);
             }
 
-            event.setSwingHand(false);
+            // Swing even on a miss or blocked interaction, without mining.
+            // The vanilla player swing also synchronizes to other clients.
+            event.setSwingHand(true);
 
             return;
         }

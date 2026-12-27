@@ -1,6 +1,7 @@
 package com.wahacraft.client.astartes;
 
 import com.wahacraft.astartes.AstartesArmorEntity;
+import com.wahacraft.astartes.AstartesSettings;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -17,7 +18,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class AstartesArmorRenderer extends GeoEntityRenderer<AstartesArmorEntity> {
 
-    private static final float MODEL_SCALE = 1.1F;
+    private static final float MODEL_SCALE = AstartesSettings.MODEL_SCALE;
 
     public AstartesArmorRenderer(EntityRendererProvider.Context context) {
         super(context, new AstartesArmorModel());
