@@ -139,7 +139,7 @@ public class AstartesArmorEntity extends PathfinderMob
                 new CompoundTag()
         );
 
-        builder.define(PAINT_SCHEME, AstartesPaintScheme.IMPERIAL_FISTS.id());
+        builder.define(PAINT_SCHEME, AstartesPaintScheme.UNPAINTED.id());
     }
 
     // ==========================================
@@ -590,9 +590,12 @@ public class AstartesArmorEntity extends PathfinderMob
 
         super.readAdditionalSaveData(tag);
 
-        // Missing or unknown values (including old saves) retain the original skin.
-        entityData.set(PAINT_SCHEME,
-                AstartesPaintScheme.byId(tag.getString("AstartesPaintScheme")).id());
+        // Suits saved before the paint system were originally Imperial Fists.
+        // Freshly constructed suits instead start unpainted.
+        AstartesPaintScheme scheme = tag.contains("AstartesPaintScheme")
+                ? AstartesPaintScheme.byId(tag.getString("AstartesPaintScheme"))
+                : AstartesPaintScheme.IMPERIAL_FISTS;
+        entityData.set(PAINT_SCHEME, scheme.id());
 
         if (tag.contains("AstartesParts")) {
 
