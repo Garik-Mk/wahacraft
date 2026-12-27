@@ -17,9 +17,25 @@ Use mutually compatible versions of Create, Copycats+ and their dependencies. Ad
 
 ## Windows installer and launcher
 
-For collaborators and builders, download the repository ZIP from GitHub, extract it, and run `Install-Wahacraft.cmd`. Setup installs missing tools, checks GitHub push permissions, clones the project, downloads pinned runtime mods, and creates a desktop shortcut. Launch with the shortcut or `Launch-Wahacraft.cmd`; it offers safe Git updates before starting the development client.
+For collaborators and builders, download **Wahacraft-Installer-Windows.zip** from [GitHub Releases](https://github.com/Garik-Mk/wahacraft/releases), or download the repository ZIP, extract it, and run `Install-Wahacraft.cmd`. Setup installs missing tools, checks GitHub push permissions, clones the project, downloads pinned runtime mods, and creates a desktop shortcut. Launch with the shortcut or `Launch-Wahacraft.cmd`; it offers safe Git updates before starting the development client.
 
 See [Windows setup and testing instructions (Russian)](docs/windows-launcher.md).
+
+## Linux installer and launcher
+
+Download **Wahacraft-Installer-Linux.tar.gz** from [GitHub Releases](https://github.com/Garik-Mk/wahacraft/releases), or use the source ZIP. From a terminal, run:
+
+```sh
+bash Install-Wahacraft.sh
+```
+
+The setup prepares Git and JDK 21, optionally authenticates with GitHub, downloads the same pinned runtime mods as Windows, and creates a Wahacraft application-menu entry. Run `bash Launch-Wahacraft.sh` in the installed project to check for safe Git updates and launch Minecraft.
+
+Requires Python 3.8+ and a graphical Linux desktop. See [Linux setup and testing instructions (Russian)](docs/linux-launcher.md).
+
+### Installer releases and updates
+
+Both installer archives and SHA-256 checksums are published together when launcher files change on `main` and both platform smoke tests pass. The release workflow can also be run manually on `main`. Existing installations check their Git upstream on launch; ordinary game updates do not require new installer downloads. The legacy preview branches are fast-forwarded to `main` on each push when possible, without force-pushing or replacing divergent histories.
 
 ## Install and run from source
 

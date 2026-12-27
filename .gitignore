@@ -47,3 +47,4 @@ repo/
 tools/Lib/
 tools/Scripts
 pyvenv.cfg
+/tools/linux/__pycache__/

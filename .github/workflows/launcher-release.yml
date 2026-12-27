@@ -1,69 +1,151 @@
-name: Publish Windows installer preview
+name: Publish Windows and Linux installers
 
 on:
   push:
-    branches:
-      - tools/windows-launcher
+    branches: [main]
     paths:
       - '.github/workflows/launcher-release.yml'
-      - 'tools/windows/package_installer.py'
+      - 'tools/windows/**'
+      - 'tools/linux/**'
+      - 'Install-Wahacraft.cmd'
+      - 'Launch-Wahacraft.cmd'
+      - 'Install-Wahacraft.sh'
+      - 'Launch-Wahacraft.sh'
+      - 'docs/windows-launcher.md'
+      - 'docs/linux-launcher.md'
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Unique launcher release tag, e.g. launcher-v0.1.0-preview.2'
-        required: true
-        type: string
-        default: launcher-v0.1.0-preview.1
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: launcher-release-${{ github.ref }}
+  group: launcher-release-main
   cancel-in-progress: false
 
 jobs:
-  release:
+  windows-test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Windows smoke test and real dependency downloads
+        shell: powershell
+        run: '& .\tools\windows\Test.ps1 -Online'
+
+  linux-test:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      TAG: ${{ inputs.tag || 'launcher-v0.1.0-preview.1' }}
-      TARGET_BRANCH: ${{ github.ref_name }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux smoke test and real dependency downloads
+        env:
+          WAHACRAFT_TEST_ONLINE: '1'
+        run: |
+          bash -n Install-Wahacraft.sh
+          bash -n Launch-Wahacraft.sh
+          python3 -B tools/linux/test_launcher.py -v
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [windows-test, linux-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build and verify installer bundle
+
+      - name: Build and verify both installer archives
         run: |
-          python3 tools/windows/package_installer.py --branch "$TARGET_BRANCH" --output dist
-          (cd dist && sha256sum --check Wahacraft-Installer-Windows.zip.sha256)
-      - name: Publish preview on GitHub Releases
+          python3 tools/windows/package_installer.py --branch main --output dist
+          python3 tools/linux/package_installer.py --branch main --output dist
+          (
+            cd dist
+            sha256sum --check Wahacraft-Installer-Windows.zip.sha256
+            sha256sum --check Wahacraft-Installer-Linux.tar.gz.sha256
+          )
+          tmp="$(mktemp -d)"
+          tar -xzf dist/Wahacraft-Installer-Linux.tar.gz -C "$tmp"
+          bash "$tmp/Install-Wahacraft.sh" --help
+
+      - name: Publish both installers on GitHub Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; existing release assets will not be overwritten."
-            exit 0
-          fi
-          cat > release-notes.md <<'NOTES'
-          ## Wahacraft Installer & Launcher — тестовый выпуск
+          # Unique per source revision; rerunning a workflow is idempotent.
+          # Keep earlier releases intact as rollback/download references.
+          tag="launcher-v0.1.0-preview.g${GITHUB_SHA:0:12}"
+          assets=(
+            dist/Wahacraft-Installer-Windows.zip
+            dist/Wahacraft-Installer-Windows.zip.sha256
+            dist/Wahacraft-Installer-Linux.tar.gz
+            dist/Wahacraft-Installer-Linux.tar.gz.sha256
+          )
 
-          Установочный ZIP для Windows 10/11. Не содержит Minecraft, JAR модов или чужих учётных данных; всё необходимое скачивает установщик.
+          verify_assets() {
+            local names file
+            names="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+            for file in "${assets[@]}"; do
+              grep -Fxq "$(basename "$file")" <<< "$names" || {
+                echo "Missing release asset: $file" >&2
+                return 1
+              }
+            done
+          }
 
+          if state="$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,targetCommitish --jq '[.isDraft,.targetCommitish] | @tsv')"; then
+            read -r draft target <<< "$state"
+            if [[ "$target" != "$GITHUB_SHA" ]]; then
+              echo "Existing release targets an unexpected revision: $target" >&2
+              exit 1
+            fi
+            if [[ "$draft" == false ]]; then
+              verify_assets
+              echo "Release $tag is already published; leaving its assets unchanged."
+              exit 0
+            fi
+            if [[ "$draft" != true ]]; then
+              echo "Unexpected release state: $state" >&2
+              exit 1
+            fi
+            echo "Resuming unpublished draft $tag."
+          else
+            cat > release-notes.md <<'NOTES'
+          ## Wahacraft Installer & Launcher — Windows и Linux
+
+          Оба установщика скачивают исходники из актуальной ветки `main`, проверяют необходимые инструменты и зависимости. Архивы не содержат Minecraft, чужих учётных данных или JAR модов.
+
+          ### Windows 10/11
           1. Скачайте **Wahacraft-Installer-Windows.zip** из Assets и распакуйте.
-          2. Запустите **Install-Wahacraft.cmd**. Ветка тестового лаунчера уже выбрана.
-          3. Укажите отдельную папку установки, войдите в GitHub через браузер (при необходимости).
-          4. Запускайте игру через ярлык Wahacraft; он проверит обновления и зависимости.
+          2. Запустите `Install-Wahacraft.cmd`.
+          3. После установки используйте ярлык Wahacraft или `Launch-Wahacraft.cmd`.
 
-          Предпросмотр: проверены сборка, Windows smoke tests, скачивание и SHA-512 проверка Create/Copycats+. Полное интерактивное тестирование установки и первого запуска игры на обычном ПК ещё требуется. Не используйте важные миры без резервной копии.
+          ### Linux
+          1. Скачайте **Wahacraft-Installer-Linux.tar.gz** из Assets и распакуйте.
+          2. Из распакованной папки выполните `bash Install-Wahacraft.sh`. Требуется Python 3.8+.
+          3. После установки используйте пункт Wahacraft в меню приложений или `bash Launch-Wahacraft.sh` из папки установленного проекта.
 
-          SHA-256 ZIP доступна вторым файлом в Assets.
+          Лаунчеры проверяют новые Git-коммиты при каждом запуске и предлагают безопасное обновление. Уже установленную игру для обычного обновления переустанавливать не нужно.
+
+          Пройдены smoke-тесты обеих платформ и скачивание фиксированных модов с SHA-512 проверкой. Полный интерактивный запуск Minecraft на каждом пользовательском ПК не проверяется CI. Делайте резервные копии важных миров.
+
+          Для проверки архивов приложены файлы SHA-256. Инструкции: [Windows](https://github.com/Garik-Mk/wahacraft/blob/main/docs/windows-launcher.md), [Linux](https://github.com/Garik-Mk/wahacraft/blob/main/docs/linux-launcher.md).
           NOTES
-          gh release create "$TAG" \
-            dist/Wahacraft-Installer-Windows.zip \
-            dist/Wahacraft-Installer-Windows.zip.sha256 \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --title "Wahacraft Installer & Launcher — $TAG" \
-            --notes-file release-notes.md \
-            --prerelease
+            gh release create "$tag" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Wahacraft Installer & Launcher — $tag" \
+              --notes-file release-notes.md \
+              --draft --prerelease
+          fi
+
+          # Only an unpublished draft can be repaired; never overwrite an
+          # already-published release or expose a partial pair of installers.
+          gh release upload "$tag" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          verify_assets
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json url,isDraft,assets

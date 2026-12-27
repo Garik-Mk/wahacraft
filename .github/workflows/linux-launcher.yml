@@ -1,0 +1,52 @@
+name: Linux launcher smoke test
+
+on:
+  push:
+    paths:
+      - 'tools/linux/**'
+      - 'tools/windows/mods.lock.json'
+      - 'Install-Wahacraft.sh'
+      - 'Launch-Wahacraft.sh'
+      - 'docs/linux-launcher.md'
+      - '.github/workflows/linux-launcher.yml'
+  pull_request:
+    paths:
+      - 'tools/linux/**'
+      - 'tools/windows/mods.lock.json'
+      - 'Install-Wahacraft.sh'
+      - 'Launch-Wahacraft.sh'
+      - 'docs/linux-launcher.md'
+      - '.github/workflows/linux-launcher.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-launcher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax and launcher logic
+        run: |
+          bash -n Install-Wahacraft.sh
+          bash -n Launch-Wahacraft.sh
+          python3 -B tools/linux/test_launcher.py -v
+      - name: Verify pinned Modrinth downloads
+        env:
+          WAHACRAFT_TEST_ONLINE: '1'
+        run: python3 -B tools/linux/test_launcher.py -v
+      - name: Build and verify the installer archive
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          python3 tools/linux/package_installer.py --branch "$TARGET_BRANCH" --output dist
+          (cd dist && sha256sum -c Wahacraft-Installer-Linux.tar.gz.sha256)
+          tmp="$(mktemp -d)"
+          tar -xzf dist/Wahacraft-Installer-Linux.tar.gz -C "$tmp"
+          bash "$tmp/Install-Wahacraft.sh" --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wahacraft-Installer-Linux
+          path: dist/Wahacraft-Installer-Linux.tar.gz*
