@@ -1,0 +1,25 @@
+GIMP Palette
+Name: Imperial Fists
+Columns: 6
+#
+128  80  22	Armor shadow deep
+178 122  25	Armor shadow
+217 163  33	Armor shade
+241 194  50	Armor base
+255 219  89	Armor highlight
+255 233 149	Armor edge highlight
+ 80  27  27	Red shadow deep
+129  37  37	Red shadow
+181  54  50	Red base
+222  85  80	Red highlight
+ 23  23  23	Rubber shadow
+ 38  38  38	Rubber dark
+ 56  56  56	Rubber base
+ 80  80  80	Rubber highlight
+ 70  73  75	Steel shadow
+104 109 112	Steel base
+144 151 155	Steel highlight
+190 196 199	Steel bright
+112  21  21	Lens dark
+230  50  40	Lens base
+255 119  96	Lens light
