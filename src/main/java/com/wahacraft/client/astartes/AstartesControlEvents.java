@@ -2,6 +2,8 @@ package com.wahacraft.client.astartes;
 
 import com.wahacraft.Wahacraft;
 import com.wahacraft.astartes.AstartesArmorEntity;
+import com.wahacraft.mixin.ItemInHandRendererInvoker;
+import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
 
@@ -18,6 +20,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
 
 @EventBusSubscriber(
         modid = Wahacraft.MODID,
@@ -52,13 +55,56 @@ public final class AstartesControlEvents {
         }
     }
 
-    @SubscribeEvent
-    public static void hideHands(
-            RenderHandEvent event
-    ) {
+    private static boolean renderedArmorHand;
 
-        if (insideArmor()) {
-            event.setCanceled(true);
+    // The vanilla renderer may select either hand (e.g. a charged crossbow).
+    // Render the suit's main arm once regardless of that selection.
+    public static void beginHandRender() {
+        renderedArmorHand = false;
+    }
+
+    @SubscribeEvent
+    public static void renderArmorHand(RenderHandEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!insideArmor() || mc.getCameraEntity() != mc.player
+                || !mc.options.getCameraType().isFirstPerson()) {
+            return;
+        }
+
+        // Never render the pilot's held items or skin.
+        event.setCanceled(true);
+        if (renderedArmorHand) {
+            return;
+        }
+        renderedArmorHand = true;
+
+        PoseStack poseStack = event.getPoseStack();
+        poseStack.pushPose();
+        try {
+            // Reuse Minecraft's empty-hand camera pose, including its swing
+            // transform. Don't use held-item equip progress for a fixed gauntlet.
+            var handRenderer = mc.getEntityRenderDispatcher().getItemInHandRenderer();
+            ((ItemInHandRendererInvoker) handRenderer).wahacraft$renderPlayerArm(
+                    poseStack, event.getMultiBufferSource(), event.getPackedLight(),
+                    0.0F, event.getSwingProgress(), mc.player.getMainArm());
+        } finally {
+            poseStack.popPose();
+        }
+    }
+
+    @SubscribeEvent
+    public static void replaceVanillaArm(RenderArmEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.getPlayer() != mc.player || mc.getCameraEntity() != mc.player
+                || !mc.options.getCameraType().isFirstPerson()
+                || !(event.getPlayer().getVehicle() instanceof AstartesArmorEntity armor)) {
+            return;
+        }
+
+        event.setCanceled(true);
+        if (mc.getEntityRenderDispatcher().getRenderer(armor) instanceof AstartesArmorRenderer renderer) {
+            renderer.renderFirstPersonArm(armor, event.getArm(), event.getPoseStack(),
+                    event.getMultiBufferSource(), event.getPackedLight());
         }
     }
 
