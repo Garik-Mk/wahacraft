@@ -3,6 +3,7 @@ package com.wahacraft.astartes;
 public final class AstartesSettings {
 
     // Physical properties
+    public static final float MODEL_SCALE = 1.1F;
     public static final double MASS = 350.0;
     public static final double HEIGHT = 2.8;
     // At rest, 25 model units * 1.1 / 16 = 1.71875 blocks.
@@ -31,7 +32,8 @@ public final class AstartesSettings {
     public static final int ATTACK_COOLDOWN = 16;
 
     // Camera
-    public static final double EYE_HEIGHT = 2.55;
+    // The helmet spans model Y = 35..40.5; align the camera near its eye line.
+    public static final double EYE_HEIGHT = 39.0 * MODEL_SCALE / 16.0;
 
     private AstartesSettings() {}
 }

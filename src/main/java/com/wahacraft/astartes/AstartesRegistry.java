@@ -72,6 +72,21 @@ public final class AstartesRegistry {
     public static final DeferredHolder<Item, AstartesArmorPartItem> POWER_PACK =
             registerPart("astartes_power_pack", AstartesArmorPart.POWER_PACK);
 
+    public static final DeferredHolder<Item, AstartesPaintTemplateItem>
+            IMPERIAL_FISTS_TEMPLATE = registerPaintTemplate(
+                    "astartes_paint_template_imperial_fists", AstartesPaintScheme.IMPERIAL_FISTS);
+
+    public static final DeferredHolder<Item, AstartesPaintTemplateItem>
+            ULTRAMARINES_TEMPLATE = registerPaintTemplate(
+                    "astartes_paint_template_ultramarines", AstartesPaintScheme.ULTRAMARINES);
+
+    private static DeferredHolder<Item, AstartesPaintTemplateItem> registerPaintTemplate(
+            String name, AstartesPaintScheme scheme
+    ) {
+        return ITEMS.register(name,
+                () -> new AstartesPaintTemplateItem(scheme, new Item.Properties().stacksTo(16)));
+    }
+
     private static DeferredHolder<Item, AstartesArmorPartItem> registerPart(
             String name,
             AstartesArmorPart part
@@ -100,6 +115,8 @@ public final class AstartesRegistry {
                                 output.accept(GAUNTLET.get());
                                 output.accept(HELMET.get());
                                 output.accept(POWER_PACK.get());
+                                output.accept(IMPERIAL_FISTS_TEMPLATE.get());
+                                output.accept(ULTRAMARINES_TEMPLATE.get());
                             })
                             .build()
             );

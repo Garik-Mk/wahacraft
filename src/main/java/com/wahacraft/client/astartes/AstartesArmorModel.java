@@ -7,6 +7,7 @@ import com.wahacraft.astartes.AstartesArmorPart;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.HumanoidArm;
 
 import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
@@ -17,12 +18,6 @@ public class AstartesArmorModel extends GeoModel<AstartesArmorEntity> {
             ResourceLocation.fromNamespaceAndPath(
                     Wahacraft.MODID,
                     "geo/entity/astartes_mk_vii.geo.json"
-            );
-
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(
-                    Wahacraft.MODID,
-                    "textures/entity/imperial_fist.png"
             );
 
     private static final ResourceLocation ANIMATION =
@@ -38,7 +33,7 @@ public class AstartesArmorModel extends GeoModel<AstartesArmorEntity> {
 
     @Override
     public ResourceLocation getTextureResource(AstartesArmorEntity entity) {
-        return TEXTURE;
+        return entity.getPaintScheme().texture();
     }
 
     @Override
@@ -71,6 +66,17 @@ public class AstartesArmorModel extends GeoModel<AstartesArmorEntity> {
         );
 
         LivingEntity pilot = entity.getControllingPassenger();
+        if (pilot != null) {
+            // Use the same synchronized swing progress as the pilot's vanilla
+            // animation. Blend the walking motion into a forward punch.
+            float attackProgress = pilot.getAttackAnim(partialTick);
+            float punch = Mth.sin(attackProgress * Mth.PI);
+            if (pilot.getMainArm() == HumanoidArm.RIGHT) {
+                rightArm = Mth.lerp(punch, rightArm, 1.35F);
+            } else {
+                leftArm = Mth.lerp(punch, leftArm, 1.35F);
+            }
+        }
         float headPitch = pilot == null
                 ? entity.getViewXRot(partialTick)
                 : pilot.getViewXRot(partialTick);

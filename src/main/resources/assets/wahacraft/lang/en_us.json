@@ -25,5 +25,12 @@
     "item.wahacraft.astartes_power_pack": "Mark VII Power Pack",
     "entity.wahacraft.tech_priest": "Tech-Priest",
     "item.wahacraft.tech_priest_spawn_egg": "Tech-Priest Spawn Egg",
-    "itemGroup.wahacraft.npc": "Wahacraft NPCs"
+    "itemGroup.wahacraft.npc": "Wahacraft NPCs",
+    "item.wahacraft.astartes_paint_template_imperial_fists": "Paint Template: Imperial Fists",
+    "item.wahacraft.astartes_paint_template_ultramarines": "Paint Template: Ultramarines",
+    "paint_scheme.wahacraft.imperial_fists": "Imperial Fists",
+    "paint_scheme.wahacraft.ultramarines": "Ultramarines",
+    "message.wahacraft.paint.occupied": "Cannot paint occupied power armour.",
+    "message.wahacraft.paint.already": "Power armour already uses the %s paint scheme.",
+    "message.wahacraft.paint.applied": "Power armour painted: %s."
 }
