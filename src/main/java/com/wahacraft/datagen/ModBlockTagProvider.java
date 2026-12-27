@@ -69,7 +69,8 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                         ModBlocks.MARTIAN_DEEPSTONE.get(),
                         ModBlocks.MARTIAN_BASALT.get(),
                         ModBlocks.OXIDIZED_IRONSTONE.get(),
-                        ModBlocks.SOLIDIFIED_LAVA.get()
+                        ModBlocks.SOLIDIFIED_LAVA.get(),
+                        ModBlocks.TRADE_TERMINAL.get()
                 );
 
         // Blocks requiring at least a stone pickaxe

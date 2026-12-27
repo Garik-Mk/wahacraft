@@ -42,6 +42,16 @@ public final class ModCreativeTabs {
                             .build()
             );
 
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TRADE =
+            TABS.register("trade", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.wahacraft.trade"))
+                    .icon(() -> ModItems.IMPERIAL_CREDIT.get().getDefaultInstance())
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.TRADE_TERMINAL.get());
+                        output.accept(ModItems.IMPERIAL_CREDIT.get());
+                    })
+                    .build());
+
     public static void register(IEventBus eventBus) {
         TABS.register(eventBus);
     }

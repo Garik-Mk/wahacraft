@@ -32,6 +32,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         randomRotatedBlock(ModBlocks.OXIDIZED_IRONSTONE.get());
         randomRotatedBlock(ModBlocks.MARTIAN_SAND.get());
         randomRotatedBlock(ModBlocks.SOLIDIFIED_LAVA.get());
+        Block terminal = ModBlocks.TRADE_TERMINAL.get();
+        ModelFile terminalModel = models().orientable("trade_terminal",
+                modLoc("block/trade_terminal_side"),
+                modLoc("block/trade_terminal_front"),
+                modLoc("block/trade_terminal_top"));
+        horizontalBlock(terminal, terminalModel);
+        simpleBlockItem(terminal, terminalModel);
     }
 
     private void randomRotatedBlock(Block block) {

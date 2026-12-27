@@ -32,5 +32,16 @@
     "paint_scheme.wahacraft.ultramarines": "Ультрамарины",
     "message.wahacraft.paint.occupied": "Нельзя покрасить занятую силовую броню.",
     "message.wahacraft.paint.already": "На броне уже нанесена расцветка «%s».",
-    "message.wahacraft.paint.applied": "Расцветка брони изменена: %s."
+    "message.wahacraft.paint.applied": "Расцветка брони изменена: %s.",
+    "block.wahacraft.trade_terminal": "Торговый терминал",
+    "item.wahacraft.imperial_credit": "Имперский кредит",
+    "itemGroup.wahacraft.trade": "Wahacraft — Торговля",
+    "gui.wahacraft.trade.buy": "Купить",
+    "gui.wahacraft.trade.sell": "Продать",
+    "gui.wahacraft.trade.balance": "Кредиты: %s",
+    "gui.wahacraft.trade.details": "%s кр. | Остаток: %s",
+    "message.wahacraft.trade.success": "Сделка завершена",
+    "message.wahacraft.trade.out_of_stock": "Нет в наличии",
+    "message.wahacraft.trade.not_enough": "Недостаточно предметов",
+    "message.wahacraft.trade.no_space": "Инвентарь заполнен"
 }
