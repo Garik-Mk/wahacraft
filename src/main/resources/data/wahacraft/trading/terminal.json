@@ -64,6 +64,14 @@
             "count": 1,
             "credits": 12,
             "max_uses": 4
+        },
+        {
+            "id": "buy_salamanders_template",
+            "direction": "buy",
+            "item": "wahacraft:astartes_paint_template_salamanders",
+            "count": 1,
+            "credits": 12,
+            "max_uses": 4
         }
     ]
 }

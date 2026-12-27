@@ -80,6 +80,10 @@ public final class AstartesRegistry {
             ULTRAMARINES_TEMPLATE = registerPaintTemplate(
                     "astartes_paint_template_ultramarines", AstartesPaintScheme.ULTRAMARINES);
 
+    public static final DeferredHolder<Item, AstartesPaintTemplateItem>
+            SALAMANDERS_TEMPLATE = registerPaintTemplate(
+                    "astartes_paint_template_salamanders", AstartesPaintScheme.SALAMANDERS);
+
     private static DeferredHolder<Item, AstartesPaintTemplateItem> registerPaintTemplate(
             String name, AstartesPaintScheme scheme
     ) {
@@ -117,6 +121,7 @@ public final class AstartesRegistry {
                                 output.accept(POWER_PACK.get());
                                 output.accept(IMPERIAL_FISTS_TEMPLATE.get());
                                 output.accept(ULTRAMARINES_TEMPLATE.get());
+                                output.accept(SALAMANDERS_TEMPLATE.get());
                             })
                             .build()
             );

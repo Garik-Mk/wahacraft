@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "wahacraft:item/astartes_paint_template_salamanders"
+    }
+}
