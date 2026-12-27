@@ -14,6 +14,7 @@ import com.wahacraft.astartes.AstartesRegistry;
 
 import com.wahacraft.npc.NpcRegistry;
 import com.wahacraft.worldgen.MarsStructureTypes;
+import com.wahacraft.trade.TradeRegistry;
 
 @Mod(Wahacraft.MODID)
 public class Wahacraft {
@@ -26,6 +27,7 @@ public class Wahacraft {
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
+        TradeRegistry.register(modEventBus);
         AstartesRegistry.register(modEventBus);
         NpcRegistry.register(modEventBus);
         MarsStructureTypes.register(modEventBus);

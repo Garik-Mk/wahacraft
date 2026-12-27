@@ -30,6 +30,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.OXIDIZED_IRONSTONE.get());
         dropSelf(ModBlocks.MARTIAN_SAND.get());
         dropSelf(ModBlocks.SOLIDIFIED_LAVA.get());
+        // The creative-only test terminal cannot be farmed by breaking and replacing it.
+        add(ModBlocks.TRADE_TERMINAL.get(), noDrop());
     }
 
     @Override

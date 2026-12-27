@@ -1,0 +1,69 @@
+{
+    "restock_ticks": 24000,
+    "offers": [
+        {
+            "id": "buy_iron",
+            "direction": "buy",
+            "item": "minecraft:iron_ingot",
+            "count": 4,
+            "credits": 6,
+            "max_uses": 16
+        },
+        {
+            "id": "buy_copper",
+            "direction": "buy",
+            "item": "minecraft:copper_ingot",
+            "count": 4,
+            "credits": 3,
+            "max_uses": 16
+        },
+        {
+            "id": "buy_redstone",
+            "direction": "buy",
+            "item": "minecraft:redstone",
+            "count": 4,
+            "credits": 4,
+            "max_uses": 16
+        },
+        {
+            "id": "sell_iron",
+            "direction": "sell",
+            "item": "minecraft:iron_ingot",
+            "count": 8,
+            "credits": 5,
+            "max_uses": 16
+        },
+        {
+            "id": "sell_copper",
+            "direction": "sell",
+            "item": "minecraft:copper_ingot",
+            "count": 8,
+            "credits": 2,
+            "max_uses": 16
+        },
+        {
+            "id": "sell_redstone",
+            "direction": "sell",
+            "item": "minecraft:redstone",
+            "count": 8,
+            "credits": 3,
+            "max_uses": 16
+        },
+        {
+            "id": "buy_imperial_fists_template",
+            "direction": "buy",
+            "item": "wahacraft:astartes_paint_template_imperial_fists",
+            "count": 1,
+            "credits": 12,
+            "max_uses": 4
+        },
+        {
+            "id": "buy_ultramarines_template",
+            "direction": "buy",
+            "item": "wahacraft:astartes_paint_template_ultramarines",
+            "count": 1,
+            "credits": 12,
+            "max_uses": 4
+        }
+    ]
+}

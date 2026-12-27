@@ -32,5 +32,16 @@
     "paint_scheme.wahacraft.ultramarines": "Ultramarines",
     "message.wahacraft.paint.occupied": "Cannot paint occupied power armour.",
     "message.wahacraft.paint.already": "Power armour already uses the %s paint scheme.",
-    "message.wahacraft.paint.applied": "Power armour painted: %s."
+    "message.wahacraft.paint.applied": "Power armour painted: %s.",
+    "block.wahacraft.trade_terminal": "Trade Terminal",
+    "item.wahacraft.imperial_credit": "Imperial Credit",
+    "itemGroup.wahacraft.trade": "Wahacraft - Trade",
+    "gui.wahacraft.trade.buy": "Buy",
+    "gui.wahacraft.trade.sell": "Sell",
+    "gui.wahacraft.trade.balance": "Credits: %s",
+    "gui.wahacraft.trade.details": "%s cr. | Left: %s",
+    "message.wahacraft.trade.success": "Trade complete",
+    "message.wahacraft.trade.out_of_stock": "Out of stock",
+    "message.wahacraft.trade.not_enough": "Not enough items",
+    "message.wahacraft.trade.no_space": "Inventory full"
 }

@@ -1,6 +1,7 @@
 package com.wahacraft.registry;
 
 import com.wahacraft.Wahacraft;
+import com.wahacraft.trade.TradeTerminalBlock;
 
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
@@ -98,6 +99,12 @@ public final class ModBlocks {
                             .sound(SoundType.STONE)
                             .requiresCorrectToolForDrops()
             );
+
+    public static final DeferredBlock<TradeTerminalBlock> TRADE_TERMINAL =
+            BLOCKS.register("trade_terminal", () -> new TradeTerminalBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                            .strength(3.5F, 6.0F).sound(SoundType.METAL)
+                            .requiresCorrectToolForDrops()));
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

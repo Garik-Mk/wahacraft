@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/orientable",
+    "textures": {
+        "side": "wahacraft:block/trade_terminal_side",
+        "front": "wahacraft:block/trade_terminal_front",
+        "top": "wahacraft:block/trade_terminal_top"
+    }
+}

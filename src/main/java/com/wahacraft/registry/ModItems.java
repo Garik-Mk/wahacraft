@@ -3,6 +3,7 @@ package com.wahacraft.registry;
 import com.wahacraft.Wahacraft;
 
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -60,6 +61,12 @@ public final class ModItems {
                     "solidified_lava",
                     ModBlocks.SOLIDIFIED_LAVA
             );
+
+    public static final DeferredItem<BlockItem> TRADE_TERMINAL =
+            ITEMS.registerSimpleBlockItem("trade_terminal", ModBlocks.TRADE_TERMINAL);
+
+    public static final DeferredItem<Item> IMPERIAL_CREDIT =
+            ITEMS.register("imperial_credit", () -> new Item(new Item.Properties()));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
