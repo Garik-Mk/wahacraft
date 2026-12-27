@@ -6,7 +6,8 @@ import net.minecraft.resources.ResourceLocation;
 public enum AstartesPaintScheme {
     UNPAINTED("unpainted", "empty.png"),
     IMPERIAL_FISTS("imperial_fists", "imperial_fist.png"),
-    ULTRAMARINES("ultramarines", "ultramarine.png");
+    ULTRAMARINES("ultramarines", "ultramarine.png"),
+    SALAMANDERS("salamanders", "salamander.png");
 
     private static final AstartesPaintScheme[] SCHEMES = values();
 
