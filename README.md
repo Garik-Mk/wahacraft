@@ -21,6 +21,18 @@ For collaborators and builders, download the repository ZIP from GitHub, extract
 
 See [Windows setup and testing instructions (Russian)](docs/windows-launcher.md).
 
+## Linux installer and launcher
+
+Download and extract the source ZIP or Linux installer archive. From a terminal, run:
+
+```sh
+bash Install-Wahacraft.sh
+```
+
+The setup prepares Git and JDK 21, optionally authenticates with GitHub, downloads the same pinned runtime mods as Windows, and creates a Wahacraft application-menu entry. Run `bash Launch-Wahacraft.sh` in the installed project to check for safe Git updates and launch Minecraft.
+
+Requires Python 3.8+ and a graphical Linux desktop. See [Linux setup and testing instructions (Russian)](docs/linux-launcher.md).
+
 ## Install and run from source
 
 ### 1. Prepare the environment
