@@ -1,53 +1,19 @@
-
 package com.wahacraft.client.astartes;
 
 import com.wahacraft.astartes.AstartesArmorEntity;
-import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.resources.ResourceLocation;
 
-public class AstartesArmorRenderer extends MobRenderer<
-        AstartesArmorEntity,
-        AstartesArmorModel
-> {
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(
-                    "wahacraft",
-                    "textures/entity/astartes_mark_vii.png"
-            );
+public class AstartesArmorRenderer extends GeoEntityRenderer<AstartesArmorEntity> {
 
-    public AstartesArmorRenderer(
-            EntityRendererProvider.Context context
-    ) {
+    public AstartesArmorRenderer(EntityRendererProvider.Context context) {
+        super(context, new AstartesArmorModel());
 
-        super(
-                context,
-                new AstartesArmorModel(
-                        context.bakeLayer(
-                                AstartesClientEvents.MODEL_LAYER
-                        )
-                ),
-                0.7F
-        );
-    }
-
-    @Override
-    protected void scale(
-            AstartesArmorEntity entity,
-            PoseStack poseStack,
-            float partialTick
-    ) {
-
-        poseStack.scale(1.0F, 1.0F, 1.0F);
-    }
-
-    @Override
-    public ResourceLocation getTextureLocation(
-            AstartesArmorEntity entity
-    ) {
-        return TEXTURE;
+        // The 40.5-unit Blockbench model becomes approximately 2.8 blocks tall.
+        // Uniform scale preserves the user's proportions and UV mapping.
+        withScale(1.1F);
+        this.shadowRadius = 0.7F;
     }
 }

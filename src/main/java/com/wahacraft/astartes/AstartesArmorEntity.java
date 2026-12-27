@@ -26,7 +26,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class AstartesArmorEntity extends PathfinderMob {
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+public class AstartesArmorEntity extends PathfinderMob
+        implements GeoEntity {
+
+    private final AnimatableInstanceCache animationCache =
+            GeckoLibUtil.createInstanceCache(this);
 
     private static final EntityDataAccessor<Integer> PARTS =
             SynchedEntityData.defineId(
@@ -52,6 +61,18 @@ public class AstartesArmorEntity extends PathfinderMob {
         super(type, level);
 
         setPersistenceRequired();
+    }
+
+    @Override
+    public void registerControllers(
+            AnimatableManager.ControllerRegistrar controllers
+    ) {
+        // The model uses procedural limb and helmet animation.
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return animationCache;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

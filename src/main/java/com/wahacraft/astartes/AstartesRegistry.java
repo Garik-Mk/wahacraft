@@ -45,7 +45,10 @@ public final class AstartesRegistry {
                         AstartesArmorEntity::new,
                         MobCategory.MISC
                     )
-                    .sized(1.4F, 2.8F)
+                    .sized(
+                            (float) AstartesSettings.WIDTH,
+                            (float) AstartesSettings.HEIGHT
+                    )
                     .clientTrackingRange(10)
                     .updateInterval(1)
                     .build("wahacraft:astartes_mark_vii")
