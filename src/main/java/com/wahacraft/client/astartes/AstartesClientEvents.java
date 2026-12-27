@@ -5,9 +5,6 @@ import com.wahacraft.Wahacraft;
 import com.wahacraft.astartes.AstartesRegistry;
 import com.wahacraft.astartes.AstartesArmorEntity;
 
-import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.resources.ResourceLocation;
-
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,26 +17,6 @@ import net.neoforged.neoforge.client.event.RenderPlayerEvent;
         value = Dist.CLIENT
 )
 public final class AstartesClientEvents {
-
-    public static final ModelLayerLocation MODEL_LAYER =
-            new ModelLayerLocation(
-                    ResourceLocation.fromNamespaceAndPath(
-                            Wahacraft.MODID,
-                            "astartes_mark_vii"
-                    ),
-                    "main"
-            );
-
-    @SubscribeEvent
-    public static void registerLayers(
-            EntityRenderersEvent.RegisterLayerDefinitions event
-    ) {
-
-        event.registerLayerDefinition(
-                MODEL_LAYER,
-                AstartesArmorModel::createBodyLayer
-        );
-    }
 
     @SubscribeEvent
     public static void registerRenderers(

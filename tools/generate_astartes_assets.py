@@ -1,7 +1,6 @@
 
 import json
 from pathlib import Path
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -119,26 +118,6 @@ def main():
 
     update_lang("en_us", en)
     update_lang("ru_ru", ru)
-
-    texture_path = (
-        ASSETS / "textures/entity/astartes_mark_vii.png"
-    )
-
-    texture_path.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    # Preserve a custom texture if it already exists.
-    if not texture_path.exists():
-
-        texture = Image.new(
-            "RGB",
-            (256, 256),
-            (76, 87, 70)
-        )
-
-        texture.save(texture_path)
 
     print("Astartes assets generated successfully.")
 

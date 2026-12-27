@@ -5,7 +5,8 @@ public final class AstartesSettings {
     // Physical properties
     public static final double MASS = 350.0;
     public static final double HEIGHT = 2.8;
-    public static final double WIDTH = 1.4;
+    // At rest, 25 model units * 1.1 / 16 = 1.71875 blocks.
+    public static final double WIDTH = 1.72;
 
     // Durability
     public static final double MAX_HEALTH = 100.0;

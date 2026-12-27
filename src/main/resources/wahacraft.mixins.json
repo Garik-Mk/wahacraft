@@ -8,7 +8,10 @@
         "EntityGravityMixin"
     ],
 
-    "client": [],
+    "client": [
+        "ItemInHandRendererInvoker",
+        "ItemInHandRendererMixin"
+    ],
 
     "injectors": {
         "defaultRequire": 1
