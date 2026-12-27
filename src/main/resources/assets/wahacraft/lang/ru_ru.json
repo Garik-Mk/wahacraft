@@ -28,6 +28,7 @@
     "itemGroup.wahacraft.npc": "Персонажи Wahacraft",
     "item.wahacraft.astartes_paint_template_imperial_fists": "Шаблон покраски: Имперские Кулаки",
     "item.wahacraft.astartes_paint_template_ultramarines": "Шаблон покраски: Ультрамарины",
+    "paint_scheme.wahacraft.unpainted": "Без покраски",
     "paint_scheme.wahacraft.imperial_fists": "Имперские Кулаки",
     "paint_scheme.wahacraft.ultramarines": "Ультрамарины",
     "message.wahacraft.paint.occupied": "Нельзя покрасить занятую силовую броню.",

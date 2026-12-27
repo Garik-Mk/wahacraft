@@ -28,6 +28,7 @@
     "itemGroup.wahacraft.npc": "Wahacraft NPCs",
     "item.wahacraft.astartes_paint_template_imperial_fists": "Paint Template: Imperial Fists",
     "item.wahacraft.astartes_paint_template_ultramarines": "Paint Template: Ultramarines",
+    "paint_scheme.wahacraft.unpainted": "Unpainted",
     "paint_scheme.wahacraft.imperial_fists": "Imperial Fists",
     "paint_scheme.wahacraft.ultramarines": "Ultramarines",
     "message.wahacraft.paint.occupied": "Cannot paint occupied power armour.",

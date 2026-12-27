@@ -4,6 +4,7 @@ import com.wahacraft.Wahacraft;
 import net.minecraft.resources.ResourceLocation;
 
 public enum AstartesPaintScheme {
+    UNPAINTED("unpainted", "empty.png"),
     IMPERIAL_FISTS("imperial_fists", "imperial_fist.png"),
     ULTRAMARINES("ultramarines", "ultramarine.png");
 
@@ -36,6 +37,6 @@ public enum AstartesPaintScheme {
                 return scheme;
             }
         }
-        return IMPERIAL_FISTS;
+        return UNPAINTED;
     }
 }
