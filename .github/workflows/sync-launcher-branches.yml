@@ -1,0 +1,45 @@
+name: Sync legacy launcher update channels
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legacy-launcher-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward existing installer tracking branches
+        run: |
+          # Old preview installers were pinned to these branches. New
+          # installers track main directly. Never overwrite collaborator work.
+          git fetch --no-tags origin main
+          target="$(git rev-parse refs/remotes/origin/main)"
+          for branch in tools/windows-launcher tools/linux-launcher; do
+            if ! git ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null; then
+              echo "::warning::Legacy branch $branch does not exist or cannot be read; skipping."
+              continue
+            fi
+            git fetch --no-tags origin "refs/heads/$branch:refs/remotes/origin/$branch"
+            old="$(git rev-parse "refs/remotes/origin/$branch")"
+            if [[ "$old" == "$target" ]]; then
+              echo "$branch already tracks $target"
+            elif git merge-base --is-ancestor "$old" "$target"; then
+              # Non-force push rejects a concurrent, diverging branch update.
+              git push origin "$target:refs/heads/$branch"
+            else
+              echo "::warning::Legacy branch $branch contains commits not in main. Left unchanged."
+            fi
+          done
