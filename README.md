@@ -15,6 +15,12 @@ A Warhammer 40,000-inspired Minecraft mod for NeoForge.
 
 Use mutually compatible versions of Create, Copycats+ and their dependencies. Additional development or optimization mods are optional.
 
+## Windows installer and launcher
+
+For collaborators and builders, download the repository ZIP from GitHub, extract it, and run `Install-Wahacraft.cmd`. Setup installs missing tools, checks GitHub push permissions, clones the project, downloads pinned runtime mods, and creates a desktop shortcut. Launch with the shortcut or `Launch-Wahacraft.cmd`; it offers safe Git updates before starting the development client.
+
+See [Windows setup and testing instructions (Russian)](docs/windows-launcher.md).
+
 ## Install and run from source
 
 ### 1. Prepare the environment

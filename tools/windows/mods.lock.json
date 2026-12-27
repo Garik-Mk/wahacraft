@@ -1,0 +1,16 @@
+{
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "mods": [
+    {
+      "project": "create",
+      "version": "6.0.10+mc1.21.1",
+      "filenamePrefix": "create-"
+    },
+    {
+      "project": "copycats",
+      "version": "zLlVJXf0",
+      "filenamePrefix": "copycats-"
+    }
+  ]
+}
