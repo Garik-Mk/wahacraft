@@ -19,12 +19,6 @@ public class AstartesArmorModel extends GeoModel<AstartesArmorEntity> {
                     "geo/entity/astartes_mk_vii.geo.json"
             );
 
-    private static final ResourceLocation TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(
-                    Wahacraft.MODID,
-                    "textures/entity/imperial_fist.png"
-            );
-
     private static final ResourceLocation ANIMATION =
             ResourceLocation.fromNamespaceAndPath(
                     Wahacraft.MODID,
@@ -38,7 +32,7 @@ public class AstartesArmorModel extends GeoModel<AstartesArmorEntity> {
 
     @Override
     public ResourceLocation getTextureResource(AstartesArmorEntity entity) {
-        return TEXTURE;
+        return entity.getPaintScheme().texture();
     }
 
     @Override

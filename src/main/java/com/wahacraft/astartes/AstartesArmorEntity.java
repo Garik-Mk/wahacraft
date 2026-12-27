@@ -49,6 +49,12 @@ public class AstartesArmorEntity extends PathfinderMob
                     EntityDataSerializers.COMPOUND_TAG
             );
 
+    private static final EntityDataAccessor<String> PAINT_SCHEME =
+            SynchedEntityData.defineId(
+                    AstartesArmorEntity.class,
+                    EntityDataSerializers.STRING
+            );
+
     private final AstartesMovement movement =
             new AstartesMovement();
 
@@ -132,11 +138,17 @@ public class AstartesArmorEntity extends PathfinderMob
                 COMPONENTS,
                 new CompoundTag()
         );
+
+        builder.define(PAINT_SCHEME, AstartesPaintScheme.IMPERIAL_FISTS.id());
     }
 
     // ==========================================
     // COMPONENT SYSTEM
     // ==========================================
+
+    public AstartesPaintScheme getPaintScheme() {
+        return AstartesPaintScheme.byId(entityData.get(PAINT_SCHEME));
+    }
 
     public int getInstalledPartsMask() {
         return entityData.get(PARTS);
@@ -276,6 +288,30 @@ public class AstartesArmorEntity extends PathfinderMob
     ) {
 
         ItemStack stack = player.getItemInHand(hand);
+
+        if (stack.getItem() instanceof AstartesPaintTemplateItem template) {
+            if (!level().isClientSide) {
+                if (isVehicle()) {
+                    player.displayClientMessage(
+                            Component.translatable("message.wahacraft.paint.occupied"), true);
+                } else {
+                    AstartesPaintScheme scheme = template.getScheme();
+                    if (scheme == getPaintScheme()) {
+                        player.displayClientMessage(
+                                Component.translatable("message.wahacraft.paint.already",
+                                        Component.translatable(scheme.translationKey())), true);
+                    } else {
+                        entityData.set(PAINT_SCHEME, scheme.id());
+                        player.displayClientMessage(
+                                Component.translatable("message.wahacraft.paint.applied",
+                                        Component.translatable(scheme.translationKey())), true);
+                    }
+                }
+            }
+
+            // The pattern is reusable; only the suit's appearance changes.
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
 
         if (stack.getItem()
                 instanceof AstartesArmorPartItem item) {
@@ -534,6 +570,8 @@ public class AstartesArmorEntity extends PathfinderMob
 
         super.addAdditionalSaveData(tag);
 
+        tag.putString("AstartesPaintScheme", getPaintScheme().id());
+
         tag.putInt(
                 "AstartesParts",
                 getInstalledPartsMask()
@@ -551,6 +589,10 @@ public class AstartesArmorEntity extends PathfinderMob
     ) {
 
         super.readAdditionalSaveData(tag);
+
+        // Missing or unknown values (including old saves) retain the original skin.
+        entityData.set(PAINT_SCHEME,
+                AstartesPaintScheme.byId(tag.getString("AstartesPaintScheme")).id());
 
         if (tag.contains("AstartesParts")) {
 
