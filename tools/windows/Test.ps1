@@ -63,7 +63,8 @@ try {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'mods.lock.json') -Destination $manifestDir
         Sync-RuntimeMods $downloadProject
         $downloadState = Get-JsonFile (Join-Path $downloadProject 'run\.wahacraft-mods.json')
-        Assert-Equal @($downloadState.files).Count 2 'Both Modrinth runtime mods installed'
+        $manifest = Get-JsonFile (Join-Path $manifestDir 'mods.lock.json')
+        Assert-Equal @($downloadState.files).Count @($manifest.mods).Count 'All pinned Modrinth runtime mods installed'
         Sync-RuntimeMods $downloadProject
         Write-Host 'PASS: Real Modrinth downloads and cache reuse' -ForegroundColor Green
     }

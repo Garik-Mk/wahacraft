@@ -12,8 +12,11 @@ A Warhammer 40,000-inspired Minecraft mod for NeoForge.
 | GeckoLib | 4.9.6 (supported range: 4.9.6 to below 5.0) |
 | Create: Copycats+ | 3.0.11 or later, compatible with Minecraft 1.21.1 and NeoForge |
 | Create | A compatible 1.21.1 NeoForge version required by Copycats+ |
+| Chipped | 4.0.2 (NeoForge) |
+| Athena | 4.0.2 (NeoForge, required by Chipped) |
+| Resourceful Lib | 3.0.12 (NeoForge, required by Chipped) |
 
-Use mutually compatible versions of Create, Copycats+ and their dependencies. Additional development or optimization mods are optional.
+Use the pinned versions in [`tools/windows/mods.lock.json`](tools/windows/mods.lock.json) for Create, Copycats+, Chipped and their dependencies. Additional development or optimization mods are optional.
 
 ## Windows installer and launcher
 
@@ -65,6 +68,9 @@ Create a `run/mods/` directory in the repository root if it does not exist. Down
 
 - [Create](https://www.curseforge.com/minecraft/mc-mods/create)
 - [Create: Copycats+](https://modrinth.com/mod/copycats)
+- [Chipped 4.0.2](https://modrinth.com/mod/chipped/version/eqVowbGc)
+- [Athena 4.0.2](https://modrinth.com/mod/athena-ctm/version/SVhR1m5N)
+- [Resourceful Lib 3.0.12](https://modrinth.com/mod/resourceful-lib/version/x99nCLTm)
 
 Install any additional dependencies required by the selected versions. GeckoLib is already declared in Gradle and downloaded automatically for development runs; do not install a duplicate GeckoLib JAR in `run/mods/`.
 
@@ -114,7 +120,7 @@ To play outside the development environment:
 
 1. Install a Minecraft 1.21.1 [NeoForge](https://neoforged.net/) profile (21.1.268 recommended).
 2. Copy the compiled Wahacraft JAR into that profile's `mods/` directory.
-3. Install [GeckoLib](https://modrinth.com/mod/geckolib), Create, Copycats+ and their required dependencies in the same directory. Use the compatible versions listed above.
+3. Install [GeckoLib](https://modrinth.com/mod/geckolib), Create, Copycats+, Chipped, Athena, Resourceful Lib and their required dependencies in the same directory. Use the compatible versions listed above.
 4. Launch the NeoForge profile.
 
 ## Development commands
