@@ -208,7 +208,7 @@ function Sync-RuntimeMods {
         return
     }
 
-    Write-Host 'Checking pinned Create / Copycats+ dependencies...' -ForegroundColor Cyan
+    Write-Host 'Checking pinned runtime dependencies...' -ForegroundColor Cyan
     $resolved = @()
     foreach ($mod in @($manifest.mods)) {
         $projectId = [Uri]::EscapeDataString([string]$mod.project)

@@ -11,6 +11,21 @@
       "project": "copycats",
       "version": "zLlVJXf0",
       "filenamePrefix": "copycats-"
+    },
+    {
+      "project": "resourceful-lib",
+      "version": "x99nCLTm",
+      "filenamePrefix": "resourcefullib-neoforge-"
+    },
+    {
+      "project": "athena-ctm",
+      "version": "SVhR1m5N",
+      "filenamePrefix": "athena-neoforge-"
+    },
+    {
+      "project": "chipped",
+      "version": "eqVowbGc",
+      "filenamePrefix": "chipped-neoforge-"
     }
   ]
 }
